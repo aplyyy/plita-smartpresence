@@ -24,6 +24,8 @@ Urutan awal: database (A1) membuka jalan untuk Dikta; API login (A3) dan pondasi
 
 Tugas di sini hanya pengembangan aplikasi. Dokumen (SRS, laporan, buku panduan) dibagi terpisah nanti.
 
+Akun GitHub: Kania `kaniasalsa23-beep`, Dikta `diktanuranikirana516-dev`, Lingga `twelight03`.
+
 ## Alat yang dipasang
 
 - Semua: [Git](https://git-scm.com/download/win), VS Code
