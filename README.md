@@ -76,10 +76,12 @@ plita-smartpresence/
 |---|---|
 | Struktur proyek web dan mobile | ✅ Selesai |
 | Database, model, data contoh | ✅ Selesai |
-| Login web dan API | ⏳ Belum |
-| Scan QR dan kartu QR | ⏳ Belum |
-| Notifikasi WhatsApp | ⏳ Belum |
-| Web admin dan layar aplikasi HP | ⏳ Belum |
+| Login web dan API | ✅ Versi awal |
+| Web admin dan layar aplikasi | ✅ Versi awal |
+| Kartu QR | ✅ Versi awal |
+| Scan QR lewat kamera | 🧪 Perlu dicoba di HP asli |
+| Notifikasi WhatsApp | 🧪 Masih tiruan (belum terkirim) |
+| Hosting dan APK | ⏳ Belum |
 
 Rincian per orang ada di [docs/tugas](docs/tugas).
 
