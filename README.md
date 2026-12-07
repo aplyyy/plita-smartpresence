@@ -6,7 +6,7 @@ Tugas Pemrograman Multiplatform: server dan web (Laravel), aplikasi HP (Flutter)
 ## Cara paling cepat mulai
 
 1. Clone repository (langkah di bawah).
-2. Buka folder `plita` di Claude Code atau asisten AI di VS Code.
+2. Buka folder `plita-smartpresence` di Claude Code atau asisten AI di VS Code.
 3. Ketik: **"Halo, saya Kania, mau mengerjakan tugas"** (ganti dengan namamu).
 
 Asisten akan membaca `CLAUDE.md`, pindah ke branch-mu, dan menunjukkan tugasmu.
@@ -38,11 +38,11 @@ Akun GitHub: Kania `kaniasalsa23-beep`, Dikta `diktanuranikirana516-dev`, Lingga
 Terima dulu undangan di https://github.com/notifications atau email dari GitHub. Lalu:
 
 ```powershell
-git clone https://github.com/PEMILIK/plita.git
+git clone https://github.com/aplyyy/plita-smartpresence.git
 ```
 
 ```powershell
-cd plita
+cd plita-smartpresence
 ```
 
 ```powershell
@@ -139,7 +139,7 @@ git commit -m "K1: API kehadiran"
 git push origin kania
 ```
 
-Lalu buka `https://github.com/PEMILIK/plita/compare/main...kania`, tekan **Create pull request**.
+Lalu buka `https://github.com/aplyyy/plita-smartpresence/compare/main...kania`, tekan **Create pull request**.
 Ketua memeriksa lalu menggabungkan ke `main`.
 
 ## Aturan tim
