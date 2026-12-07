@@ -55,7 +55,7 @@ flowchart LR
 
 | Lapisan | Teknologi |
 |---|---|
-| Aplikasi HP | Flutter (Dart), `mobile_scanner`, `qr_flutter` |
+| Aplikasi multiplatform | Flutter (Dart): Android, iOS, web, Windows, macOS, Linux |
 | Server dan API | PHP 8.3+, Laravel 13, Sanctum |
 | Web admin | Filament 5 |
 | Database | MySQL (lokal), MariaDB (hosting) |
@@ -65,7 +65,7 @@ flowchart LR
 ```text
 plita-smartpresence/
 ├── web/          Server, API, dan web admin (Laravel)
-├── mobile/       Aplikasi HP Guru dan Siswa (Flutter)
+├── mobile/       Aplikasi Guru dan Siswa (Flutter, multiplatform)
 ├── docs/         Acuan, panduan, dan daftar tugas
 └── CLAUDE.md     Aturan untuk asisten AI
 ```
@@ -176,9 +176,25 @@ cd mobile
 flutter pub get
 ```
 
+Emulator atau HP Android:
+
 ```powershell
 flutter run
 ```
+
+Web (Chrome):
+
+```powershell
+flutter run -d chrome
+```
+
+Windows (perlu Visual Studio dengan "Desktop development with C++"):
+
+```powershell
+flutter run -d windows
+```
+
+iOS dan macOS hanya bisa dibangun dari Mac.
 
 ## 🌿 Alur kerja Git
 

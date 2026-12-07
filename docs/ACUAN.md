@@ -26,6 +26,14 @@ Setiap scan datang dan pulang mengirim WhatsApp ke orang tua yang **sudah member
 **Tidak dibuat:** pengajuan izin oleh siswa/orang tua, pengumuman, menu log WhatsApp, menu
 pengaturan, status "terlambat", unduh rekap, akun orang tua.
 
+## Platform aplikasi Flutter
+
+Satu kode Flutter di `mobile/` harus bisa multiplatform: Android, iOS, web, Windows, macOS, dan Linux.
+"HP" pada tabel di atas berarti aplikasi Flutter ini. Hak tiap peran tetap sama di semua platform.
+
+- Scan kamera berjalan di Android, iOS, web, dan macOS. Di Windows dan Linux kamera belum didukung.
+- Kode tidak boleh memakai `dart:io` atau paket yang hanya jalan di satu platform.
+
 ## Aturan absen
 
 - Status hanya: `hadir`, `sakit`, `izin`, `alpa`.
