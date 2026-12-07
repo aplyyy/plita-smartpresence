@@ -12,9 +12,9 @@ Selalu jawab dalam bahasa Indonesia yang sederhana.
    | Nama | Branch | Daftar tugas | Bagian |
    |---|---|---|---|
    | Apliy (ketua) | `apliy` | `docs/tugas/apliy.md` | Inti: database, login, API, scan, kartu QR, WhatsApp, hosting |
-   | Kania | `kania` | `docs/tugas/kania.md` | Aplikasi HP: layar Guru, profil, buku panduan |
+   | Kania | `kania` | `docs/tugas/kania.md` | Guru di aplikasi HP: kehadiran, beranda, API-nya |
    | Dikta | `dikta` | `docs/tugas/dikta.md` | Web: data, pemantauan, rekap |
-   | Lingga | `lingga` | `docs/tugas/lingga.md` | Aplikasi HP: layar Siswa, pengujian, SRS |
+   | Lingga | `lingga` | `docs/tugas/lingga.md` | Siswa di aplikasi HP: QR, riwayat, profil, API-nya |
 
 2. Baca `docs/ACUAN.md` dan file tugas orang itu.
 3. Cek `git status`. Pindah ke branch miliknya, lalu ambil perubahan terbaru:
@@ -41,6 +41,9 @@ Selalu jawab dalam bahasa Indonesia yang sederhana.
 6. Dilarang commit `.env`, password, token, berkas database, atau data siswa asli.
    Pakai data palsu saja.
 7. Jangan mencentang tugas yang belum benar-benar dicoba.
+
+8. Tugas saat ini hanya pengembangan aplikasi. Jangan mengerjakan SRS, laporan, atau buku panduan
+   sampai ketua membaginya.
 
 ## Sebelum commit
 

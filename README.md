@@ -16,11 +16,13 @@ Asisten akan membaca `CLAUDE.md`, pindah ke branch-mu, dan menunjukkan tugasmu.
 | Nama | Branch | Bagian | Tugas |
 |---|---|---|---|
 | Apliy (ketua) | `apliy` | Inti: database, login, API, scan, kartu QR, WhatsApp, hosting | [lihat](docs/tugas/apliy.md) |
-| Kania | `kania` | Aplikasi HP: layar Guru, profil, buku panduan | [lihat](docs/tugas/kania.md) |
+| Kania | `kania` | Guru di aplikasi HP: kehadiran, beranda, API-nya | [lihat](docs/tugas/kania.md) |
 | Dikta | `dikta` | Web: data, pemantauan, rekap | [lihat](docs/tugas/dikta.md) |
-| Lingga | `lingga` | Aplikasi HP: layar Siswa, pengujian, SRS | [lihat](docs/tugas/lingga.md) |
+| Lingga | `lingga` | Siswa di aplikasi HP: QR, riwayat, profil, API-nya | [lihat](docs/tugas/lingga.md) |
 
-Urutan awal: database (A1) membuka jalan untuk Dikta, pondasi aplikasi HP (A4) membuka jalan untuk Kania dan Lingga.
+Urutan awal: database (A1) membuka jalan untuk Dikta; API login (A3) dan pondasi aplikasi HP (A4) membuka jalan untuk Kania dan Lingga.
+
+Tugas di sini hanya pengembangan aplikasi. Dokumen (SRS, laporan, buku panduan) dibagi terpisah nanti.
 
 ## Alat yang dipasang
 
@@ -128,7 +130,7 @@ git add .
 ```
 
 ```powershell
-git commit -m "K1: kerangka buku panduan"
+git commit -m "K1: API kehadiran"
 ```
 
 ```powershell

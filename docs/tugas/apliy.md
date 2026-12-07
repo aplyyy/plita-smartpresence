@@ -7,6 +7,7 @@ Folder milikmu:
   `web/resources/views/pdf/`, `web/resources/views/kartu-contoh.blade.php`.
 - `mobile/` bagian inti: `lib/core/`, `lib/services/`, `lib/models/`, `lib/main.dart`, `lib/screens/login/`,
   `lib/screens/guru/scan_screen.dart`, folder `android/`, `pubspec.yaml`.
+- Kecuali `Api/KehadiranController.php` (Kania) dan `Api/SiswaController.php` (Lingga).
 
 Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
 
@@ -16,11 +17,12 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
       Selesai bila `php artisan migrate:fresh --seed` berhasil. **Gabungkan ke main secepatnya**, Dikta menunggu ini.
 - [ ] **A2. Login web** (Tahap 1c): `/login`, penjaga peran, pengaturan dua panel.
       Selesai bila operator dan guru masuk ke menunya.
-- [ ] **A3. API login dan profil** (Tahap 3b).
+- [ ] **A3. API login dan profil** (Tahap 3b), tulis juga seluruh `routes/api.php` dan buat berkas kosong
+      `KehadiranController` dan `Api/SiswaController`. **Gabungkan ke main secepatnya**, Kania dan Lingga menunggu ini.
 - [ ] **A4. Pondasi aplikasi HP dan login** (Tahap 3c): `core`, `models`, `services/api.dart`, `main.dart`, izin Android.
       Buat juga berkas sementara `beranda_guru.dart` dan `beranda_siswa.dart` yang nanti diisi Kania dan Lingga.
       **Gabungkan ke main secepatnya**, Kania dan Lingga menunggu ini.
-- [ ] **A5. API scan, kehadiran, QR, riwayat** (Tahap 3 dan 3b): `AbsensiService`.
+- [ ] **A5. API scan** (Tahap 3): `AbsensiService` dan `Api/ScanController`.
 - [ ] **A6. Layar Scan di HP** (UC-07). Selesai bila kartu terbaca di HP asli dan hadir tersimpan.
 - [ ] **A7. Cetak kartu QR** (UC-06, Tahap 3): PDF per siswa dan per kelas, tombol Ganti QR.
       Cetak satu lembar contoh dan coba pindai.
