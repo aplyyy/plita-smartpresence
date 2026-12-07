@@ -13,7 +13,7 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
 
 ## Urutan tugas
 
-- [ ] **A1. Database** (Tahap 1b): config, migration enam tabel, enam model, `QrService`, data contoh.
+- [x] **A1. Database** (Tahap 1b): config, migration enam tabel, enam model, `QrService`, data contoh.
       Selesai bila `php artisan migrate:fresh --seed` berhasil. **Gabungkan ke main secepatnya**, Dikta menunggu ini.
 - [ ] **A2. Login web** (Tahap 1c): `/login`, penjaga peran, pengaturan dua panel.
       Selesai bila operator dan guru masuk ke menunya.
