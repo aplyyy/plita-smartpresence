@@ -35,4 +35,18 @@ return [
         ],
     ],
 
+
+    'wa' => [
+        'driver' => env('WA_DRIVER', 'log'),
+        'webhook_key' => env('WA_WEBHOOK_KEY'),
+    ],
+    'fonnte' => [
+        'token' => env('FONNTE_TOKEN'),
+    ],
+    'wablas' => [
+        'url' => env('WABLAS_URL', 'https://wablas.com'),
+        'token' => env('WABLAS_TOKEN'),
+        'secret' => env('WABLAS_SECRET'),
+    ],
+
 ];
