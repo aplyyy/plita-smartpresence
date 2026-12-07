@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+import '../../core/config.dart';
 import '../../services/api.dart';
 
 class ScanScreen extends StatefulWidget {
@@ -12,7 +13,7 @@ class ScanScreen extends StatefulWidget {
 }
 
 class _ScanScreenState extends State<ScanScreen> {
-  final _kamera = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
+  late final _kamera = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
   final _terakhir = <String, DateTime>{};
   String _jenis = 'datang';
   String _hasil = 'Arahkan kamera ke kartu siswa';
@@ -50,12 +51,24 @@ class _ScanScreenState extends State<ScanScreen> {
 
   @override
   void dispose() {
-    _kamera.dispose();
+    if (bisaPindaiKamera) _kamera.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (!bisaPindaiKamera) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'Scan kartu dilakukan di HP, web, atau Mac. '
+            'Di komputer ini gunakan menu Hari ini.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
     return Column(
       children: [
         Padding(

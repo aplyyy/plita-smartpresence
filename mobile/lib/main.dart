@@ -31,6 +31,13 @@ Future<void> main() async {
       scaffoldBackgroundColor: krem,
       appBarTheme: const AppBarTheme(backgroundColor: merah, foregroundColor: Colors.white),
     ),
+    // di layar lebar (web dan desktop) isi tetap selebar layar HP/tablet
+    builder: (context, child) => ColoredBox(
+      color: krem,
+      child: Center(
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 600), child: child),
+      ),
+    ),
     home: beranda(peran),
   ));
 }

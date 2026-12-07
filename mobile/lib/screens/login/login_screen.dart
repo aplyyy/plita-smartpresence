@@ -50,6 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
           TextField(
             controller: _password,
             obscureText: true,
+            onSubmitted: (_) => _sibuk ? null : _masuk(),
             decoration: const InputDecoration(labelText: 'Password'),
           ),
           const SizedBox(height: 16),

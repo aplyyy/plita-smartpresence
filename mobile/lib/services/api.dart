@@ -13,7 +13,10 @@ class GagalApi implements Exception {
 }
 
 class Api {
-  static const _simpanan = FlutterSecureStorage();
+  // di macOS pakai keychain biasa supaya tidak perlu akun developer Apple
+  static const _simpanan = FlutterSecureStorage(
+    mOptions: MacOsOptions(usesDataProtectionKeychain: false),
+  );
   static void Function()? saatSesiHabis;
 
   static Future<String?> peran() => _simpanan.read(key: 'peran');
