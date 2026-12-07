@@ -1,41 +1,107 @@
-# PLITA: Pemantauan Siswa Terpadu
+<div align="center">
 
-Absensi siswa SDN 3 Ciherang dengan scan QR dan pesan WhatsApp ke orang tua.
-Tugas Pemrograman Multiplatform: server dan web (Laravel), aplikasi HP (Flutter).
+# PLITA
 
-## Cara paling cepat mulai
+### Pemantauan Siswa Terpadu
 
-1. Clone repository (langkah di bawah).
-2. Buka folder `plita-smartpresence` di Claude Code atau asisten AI di VS Code.
-3. Ketik: **"Halo, saya Kania, mau mengerjakan tugas"** (ganti dengan namamu).
+Absensi siswa sekolah dasar dengan **scan QR** dan **notifikasi WhatsApp** ke orang tua.<br>
+Dikembangkan untuk SDN 3 Ciherang.
 
-Asisten akan membaca `CLAUDE.md`, pindah ke branch-mu, dan menunjukkan tugasmu.
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![Filament](https://img.shields.io/badge/Filament-5-FDAE4B?style=for-the-badge&logo=filament&logoColor=black)
+![Flutter](https://img.shields.io/badge/Flutter-3-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL%20%2F%20MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Status](https://img.shields.io/badge/status-dalam%20pengembangan-BB080B?style=for-the-badge)
 
-## Pembagian tugas
+[Fitur](#-fitur) · [Arsitektur](#-arsitektur) · [Mulai](#-mulai-cepat) · [Alur kerja](#-alur-kerja-git) · [Tim](#-tim) · [Dokumen](#-dokumen)
 
-| Nama | Branch | Bagian | Tugas |
-|---|---|---|---|
-| Apliy (ketua) | `apliy` | Inti: database, login, API, scan, kartu QR, WhatsApp, hosting | [lihat](docs/tugas/apliy.md) |
-| Kania | `kania` | Guru di aplikasi HP: kehadiran, beranda, API-nya | [lihat](docs/tugas/kania.md) |
-| Dikta | `dikta` | Web: data, pemantauan, rekap | [lihat](docs/tugas/dikta.md) |
-| Lingga | `lingga` | Siswa di aplikasi HP: QR, riwayat, profil, API-nya | [lihat](docs/tugas/lingga.md) |
+</div>
 
-Urutan awal: database (A1) membuka jalan untuk Dikta; API login (A3) dan pondasi aplikasi HP (A4) membuka jalan untuk Kania dan Lingga.
+---
 
-Tugas di sini hanya pengembangan aplikasi. Dokumen (SRS, laporan, buku panduan) dibagi terpisah nanti.
+## 📌 Tentang proyek
 
-Akun GitHub: Kania `kaniasalsa23-beep`, Dikta `diktanuranikirana516-dev`, Lingga `twelight03`.
+Absensi manual membuat orang tua tidak tahu apakah anaknya sudah sampai di sekolah, dan rekap bulanan
+memakan waktu. Dengan PLITA, setiap siswa memakai kartu QR di lanyard. Guru memindainya saat datang dan
+pulang, kehadiran langsung tersimpan, dan orang tua yang sudah setuju menerima pesan WhatsApp.
 
-## Alat yang dipasang
+Proyek ini dikerjakan untuk mata kuliah **Pemrograman Multiplatform**.
 
-- Semua: [Git](https://git-scm.com/download/win), VS Code
-- Server dan web (Apliy, Dikta): [Laragon](https://laragon.org/download), PHP 8.3 atau 8.4 dengan ekstensi `intl`, `gd`, `zip`
-- Aplikasi HP (Kania, Lingga): [Flutter](https://docs.flutter.dev/get-started/install), Android Studio
-- Kania dan Lingga juga perlu server di laptop untuk mencoba aplikasi, jadi pasang Laragon juga
+## ✨ Fitur
 
-## Clone (sekali saja)
+| 🧑‍💼 Operator (web) | 👩‍🏫 Guru (HP dan web) | 🧒 Siswa (HP) |
+|---|---|---|
+| Kelola akun, guru, siswa, kelas | Scan QR datang dan pulang | QR pribadi |
+| Cetak kartu QR | Ubah status kehadiran | Riwayat kehadiran |
+| Pemantauan seluruh sekolah | Pemantauan kelas | Profil |
+| Rekapitulasi absensi | Rekapitulasi kelas | |
 
-Terima dulu undangan di https://github.com/notifications atau email dari GitHub. Lalu:
+Daftar lengkap 13 use case dan batasannya ada di [docs/ACUAN.md](docs/ACUAN.md).
+
+## 🏗 Arsitektur
+
+```mermaid
+flowchart LR
+    O["🧑‍💼 Operator<br/>browser"] --> W
+    G["👩‍🏫 Guru<br/>aplikasi Flutter"] --> A
+    S["🧒 Siswa<br/>aplikasi Flutter"] --> A
+    subgraph Server["Server Laravel"]
+        W["Web Filament"] --> L["Aturan absensi"]
+        A["REST API + Sanctum"] --> L
+    end
+    L --> D[("MySQL / MariaDB")]
+    L --> WA["Gateway WhatsApp"] --> P["📱 Orang tua"]
+```
+
+| Lapisan | Teknologi |
+|---|---|
+| Aplikasi HP | Flutter (Dart), `mobile_scanner`, `qr_flutter` |
+| Server dan API | PHP 8.3+, Laravel 13, Sanctum |
+| Web admin | Filament 5 |
+| Database | MySQL (lokal), MariaDB (hosting) |
+| Kartu QR | `chillerlan/php-qrcode`, `laravel-dompdf` |
+| Notifikasi | Gateway WhatsApp (Wablas atau Fonnte) |
+
+```text
+plita-smartpresence/
+├── web/          Server, API, dan web admin (Laravel)
+├── mobile/       Aplikasi HP Guru dan Siswa (Flutter)
+├── docs/         Acuan, panduan, dan daftar tugas
+└── CLAUDE.md     Aturan untuk asisten AI
+```
+
+## 🚦 Status pengembangan
+
+| Bagian | Status |
+|---|---|
+| Struktur proyek web dan mobile | ✅ Selesai |
+| Database, model, data contoh | ✅ Selesai |
+| Login web dan API | ⏳ Belum |
+| Scan QR dan kartu QR | ⏳ Belum |
+| Notifikasi WhatsApp | ⏳ Belum |
+| Web admin dan layar aplikasi HP | ⏳ Belum |
+
+Rincian per orang ada di [docs/tugas](docs/tugas).
+
+## 🚀 Mulai cepat
+
+> **Anggota tim:** setelah clone, buka folder di Claude Code atau asisten AI di VS Code lalu ketik
+> **"Halo, saya Kania, mau mengerjakan tugas"** (ganti namamu). Asisten akan pindah ke branch-mu dan
+> menunjukkan tugas berikutnya.
+
+### Prasyarat
+
+| Untuk | Pasang |
+|---|---|
+| Semua anggota | [Git](https://git-scm.com/download/win), VS Code |
+| Server dan web | [Laragon](https://laragon.org/download) (PHP 8.3 atau 8.4 dengan `intl`, `gd`, `zip`), Node.js |
+| Aplikasi HP | [Flutter](https://docs.flutter.dev/get-started/install), Android Studio |
+
+Yang mengerjakan aplikasi HP juga perlu Laragon, karena aplikasi mengambil data dari server di laptop.
+
+### 1. Clone
+
+Terima dulu undangan di [notifikasi GitHub](https://github.com/notifications), lalu:
 
 ```powershell
 git clone https://github.com/aplyyy/plita-smartpresence.git
@@ -59,7 +125,7 @@ Pindah ke branch-mu (ganti `kania` dengan namamu):
 git switch kania
 ```
 
-## Menyiapkan web
+### 2. Jalankan server
 
 Nyalakan Laragon, buat database kosong bernama `plita`, lalu:
 
@@ -80,7 +146,7 @@ php artisan key:generate
 ```
 
 ```powershell
-php artisan migrate
+php artisan migrate --seed
 ```
 
 ```powershell
@@ -95,7 +161,12 @@ npm run build
 php artisan serve
 ```
 
-## Menyiapkan aplikasi HP
+Data contoh berisi akun `operator`, `guru1` sampai `guru6`, dan siswa `1001` sampai `1060`.
+Password untuk uji lokal ada di `web/database/seeders/DatabaseSeeder.php`.
+
+### 3. Jalankan aplikasi HP
+
+Buka terminal baru di folder proyek:
 
 ```powershell
 cd mobile
@@ -109,9 +180,16 @@ flutter pub get
 flutter run
 ```
 
-## Kerja harian dan push ke branch masing-masing
+## 🌿 Alur kerja Git
 
-Sebelum mulai, ambil perubahan terbaru dari `main`:
+```mermaid
+flowchart LR
+    M["main"] -->|git pull origin main| B["branch sendiri"]
+    B -->|commit dan push| R["Pull Request"]
+    R -->|diperiksa ketua| M
+```
+
+**Sebelum mulai bekerja:**
 
 ```powershell
 git switch kania
@@ -121,7 +199,7 @@ git switch kania
 git pull origin main
 ```
 
-Setelah selesai satu tugas:
+**Setelah satu tugas selesai:**
 
 ```powershell
 git status
@@ -139,27 +217,53 @@ git commit -m "K1: API kehadiran"
 git push origin kania
 ```
 
-Lalu buka `https://github.com/aplyyy/plita-smartpresence/compare/main...kania`, tekan **Create pull request**.
-Ketua memeriksa lalu menggabungkan ke `main`.
+Lalu buat Pull Request di `https://github.com/aplyyy/plita-smartpresence/compare/main...kania`.
 
-## Aturan tim
+### Aturan tim
 
-- Jangan push ke `main` langsung dan jangan pakai `--force`.
-- Hanya ubah folder bagianmu.
-- Jangan commit `.env`, password, token, atau data siswa asli.
-- Fitur mengikuti [docs/ACUAN.md](docs/ACUAN.md), tidak ditambah.
+- 🚫 Jangan push langsung ke `main`, dan jangan pakai `--force`.
+- 📁 Hanya ubah folder bagianmu.
+- 🔒 Jangan commit `.env`, password, token, atau data siswa asli.
+- 📋 Fitur mengikuti [docs/ACUAN.md](docs/ACUAN.md), tidak ditambah.
+- ✅ Sebelum commit: `php artisan test` (web) atau `flutter analyze` (mobile).
 
-## Kalau macet
+<details>
+<summary><b>🛠 Kalau macet</b></summary>
 
 | Masalah | Coba |
 |---|---|
 | `Permission denied` saat push | Pastikan sudah menerima undangan dan login dengan akun GitHub-mu |
 | Konflik saat `git pull origin main` | Jangan dipaksa, hubungi ketua atau minta bantuan asisten AI |
 | `composer install` gagal soal `ext-zip` atau `ext-intl` | Aktifkan di Laragon: Menu > PHP > Extensions |
+| `Unknown database 'plita'` | Buat dulu database `plita` lewat tombol Database di Laragon |
 
-## Dokumen
+</details>
 
-- [Acuan fitur, database, dan API](docs/ACUAN.md)
-- [Panduan pembangunan](docs/PANDUAN-PEMBANGUNAN.md)
-- [Kerangka sistem](docs/KERANGKA-SISTEM-PLITA.pdf)
-- [SRS bagian 2.5](docs/SRS-PLITA-2.5.docx) (dibuat sebelum ada aplikasi Flutter)
+## 👥 Tim
+
+| Anggota | GitHub | Branch | Tanggung jawab | Tugas |
+|---|---|---|---|---|
+| **Apliy** (ketua) | [@aplyyy](https://github.com/aplyyy) | `apliy` | Inti: database, login, API, scan, kartu QR, WhatsApp, hosting | [lihat](docs/tugas/apliy.md) |
+| **Kania** | [@kaniasalsa23-beep](https://github.com/kaniasalsa23-beep) | `kania` | Guru di aplikasi HP: kehadiran, beranda, API-nya | [lihat](docs/tugas/kania.md) |
+| **Dikta** | [@diktanuranikirana516-dev](https://github.com/diktanuranikirana516-dev) | `dikta` | Web: data, pemantauan, rekap | [lihat](docs/tugas/dikta.md) |
+| **Lingga** | [@twelight03](https://github.com/twelight03) | `lingga` | Siswa di aplikasi HP: QR, riwayat, profil, API-nya | [lihat](docs/tugas/lingga.md) |
+
+Urutan awal: database (A1) membuka jalan untuk Dikta; API login (A3) dan pondasi aplikasi HP (A4) membuka
+jalan untuk Kania dan Lingga. Tugas saat ini hanya pengembangan aplikasi; dokumen dibagi terpisah nanti.
+
+## 📚 Dokumen
+
+| Dokumen | Isi |
+|---|---|
+| [Acuan](docs/ACUAN.md) | Fitur, aturan absen, database, kontrak API |
+| [Panduan pembangunan](docs/PANDUAN-PEMBANGUNAN.md) | Contoh kode per tahap |
+| [Kerangka sistem](docs/KERANGKA-SISTEM-PLITA.pdf) | Arsitektur dan alur |
+| [SRS bagian 2.5](docs/SRS-PLITA-2.5.docx) | Use case, diagram, mockup (dibuat sebelum ada aplikasi Flutter) |
+
+---
+
+<div align="center">
+
+**Universitas Kuningan** · 2026
+
+</div>
