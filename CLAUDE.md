@@ -11,10 +11,10 @@ Selalu jawab dalam bahasa Indonesia yang sederhana.
 
    | Nama | Branch | Daftar tugas | Bagian |
    |---|---|---|---|
-   | Apliy (ketua) | `apliy` | `docs/tugas/apliy.md` | Server: database, login, API, WhatsApp |
-   | Kania | `kania` | `docs/tugas/kania.md` | Aplikasi HP: pondasi dan layar Guru |
-   | Dikta | `dikta` | `docs/tugas/dikta.md` | Web: data, kartu QR, pemantauan, rekap |
-   | Lingga | `lingga` | `docs/tugas/lingga.md` | Aplikasi HP: layar Siswa, pengujian, dokumen |
+   | Apliy (ketua) | `apliy` | `docs/tugas/apliy.md` | Inti: database, login, API, scan, kartu QR, WhatsApp, hosting |
+   | Kania | `kania` | `docs/tugas/kania.md` | Aplikasi HP: layar Guru, profil, buku panduan |
+   | Dikta | `dikta` | `docs/tugas/dikta.md` | Web: data, pemantauan, rekap |
+   | Lingga | `lingga` | `docs/tugas/lingga.md` | Aplikasi HP: layar Siswa, pengujian, SRS |
 
 2. Baca `docs/ACUAN.md` dan file tugas orang itu.
 3. Cek `git status`. Pindah ke branch miliknya, lalu ambil perubahan terbaru:
