@@ -5,9 +5,11 @@ namespace App\Filament\Operator\Pages;
 use App\Filament\Operator\Widgets\SapaanOperator;
 use App\Models\{Kehadiran, Kelas, Siswa};
 use Filament\Pages\Page;
+use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Concerns\InteractsWithTable;
 use Filament\Tables\Contracts\HasTable;
+use Filament\Tables\Enums\FiltersLayout;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -74,6 +76,9 @@ class Pemantauan extends Page implements HasTable
     public function table(Table $table): Table
     {
         return $table
+            ->striped()
+            ->searchPlaceholder('Cari NIS atau nama siswa...')
+            ->filtersLayout(FiltersLayout::AboveContent)
             ->query(fn () => $this->siswaTerlihat()->with([
                 'kelas',
                 'kehadiran' => fn ($k) => $k->where('tanggal', $this->tanggal),
@@ -81,8 +86,8 @@ class Pemantauan extends Page implements HasTable
             ->defaultSort('nama')
             ->columns([
                 TextColumn::make('nis')->label('NIS')->searchable()->sortable(),
-                TextColumn::make('nama')->label('Nama Siswa')->searchable()->sortable(),
-                TextColumn::make('kelas.nama_kelas')->label('Kelas')->sortable(),
+                TextColumn::make('nama')->label('Nama Siswa')->weight(FontWeight::SemiBold)->searchable()->sortable(),
+                TextColumn::make('kelas.nama_kelas')->label('Kelas')->badge()->color('primary')->sortable(),
                 TextColumn::make('status_hari')->label('Status')->badge()
                     ->formatStateUsing(fn (string $state) => match ($state) {
                         'hadir' => 'Hadir',

@@ -10,10 +10,12 @@ class ListGurus extends ListRecords
 {
     protected static string $resource = GuruResource::class;
 
+    protected ?string $subheading = 'Daftar data guru beserta akun login dan kelas perwaliannya.';
+
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()->label('Tambah Guru'),
         ];
     }
 }
