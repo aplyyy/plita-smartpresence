@@ -1,4 +1,6 @@
 <x-filament-panels::page>
+    @include('filament.partials.nav-halaman')
+
     <style>
         .plita-rekap-wrap {
             display: flex;

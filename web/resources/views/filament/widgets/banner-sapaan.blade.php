@@ -1,12 +1,14 @@
 <x-filament-widgets::widget>
+    @include('filament.partials.tema-plita')
+
     <style>
         .plita-panel-card {
-            background: #ffffff;
+            background: linear-gradient(135deg, #ffffff 0%, #fbf9f4 100%);
             color: #1f1a17;
             border: 1px solid #e6dfd6;
             border-radius: 16px;
             padding: 18px 22px;
-            box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
+            box-shadow: 0 2px 12px rgba(31, 26, 23, 0.05);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -29,16 +31,16 @@
         }
 
         .plita-brand-mark {
-            width: 42px;
-            height: 42px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
-            background: #fbf9f4;
-            border: 1px solid #e6dfd6;
-            color: #991b1b;
+            background: linear-gradient(135deg, #8b0000 0%, #bb080b 100%);
+            color: #fbf9f4;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(139, 0, 0, 0.16);
         }
 
         .plita-brand-meta {
@@ -64,10 +66,10 @@
         }
 
         .plita-panel-date {
-            background: #fbf9f4;
+            background: #f5efe4;
             border: 1px solid #e6dfd6;
             color: #4b3f39;
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
@@ -81,7 +83,7 @@
             gap: 12px;
             flex-wrap: wrap;
             padding-top: 12px;
-            border-top: 1px solid #f2ede6;
+            border-top: 1px solid #ede6dc;
         }
 
         .plita-panel-context {
@@ -106,26 +108,27 @@
             font-size: 12px;
             font-weight: 600;
             text-decoration: none;
-            background: #991b1b;
+            background: linear-gradient(135deg, #8b0000 0%, #bb080b 100%);
             color: #ffffff;
-            border: 1px solid #991b1b;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            border: 1px solid #8b0000;
+            box-shadow: 0 2px 8px rgba(139, 0, 0, 0.16);
+            transition: filter 0.15s ease;
         }
 
         .plita-panel-btn:hover {
-            background: #8b0000;
-            border-color: #8b0000;
+            filter: brightness(1.06);
         }
 
         .plita-panel-btn--secondary {
-            background: #fbf9f4;
+            background: #ffffff;
             color: #8b0000;
-            border-color: #e6dfd6;
+            border-color: #dfd7cc;
+            box-shadow: none;
         }
 
         .plita-panel-btn--secondary:hover {
             background: #f5f1e9;
-            border-color: #d7cfc4;
+            filter: none;
         }
 
         @media (max-width: 640px) {

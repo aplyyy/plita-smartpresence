@@ -35,37 +35,31 @@ class RingkasanKelasGuru extends StatsOverviewWidget
         $belumAbsen = max(0, $total - $jumlah->sum());
         $persen = $total > 0 ? round(($hadir / $total) * 100) : 0;
 
-        $cardStyle = 'border-radius: 16px; border: 1px solid #e6dfd6; box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);';
-
         return [
             Stat::make('Total Siswa', $total)
                 ->description('Siswa aktif di kelas Anda')
                 ->descriptionColor('primary')
                 ->icon(Heroicon::OutlinedUsers)
                 ->color('primary')
-                ->url(DataKehadiran::getUrl())
-                ->extraAttributes(['style' => $cardStyle]),
+                ->url(DataKehadiran::getUrl()),
             Stat::make('Hadir', $hadir)
                 ->description("{$persen}% hadir hari ini")
                 ->descriptionColor('success')
                 ->icon(Heroicon::OutlinedCheckCircle)
                 ->color('success')
-                ->url(DataKehadiran::getUrl())
-                ->extraAttributes(['style' => $cardStyle]),
+                ->url(DataKehadiran::getUrl()),
             Stat::make('Izin / Sakit', $sakit + $izin)
                 ->description("Sakit: {$sakit} • Izin: {$izin}")
                 ->descriptionColor('warning')
                 ->icon(Heroicon::OutlinedDocumentText)
                 ->color('warning')
-                ->url(DataKehadiran::getUrl())
-                ->extraAttributes(['style' => $cardStyle]),
+                ->url(DataKehadiran::getUrl()),
             Stat::make('Alpa & Belum Absen', $alpa + $belumAbsen)
                 ->description("Alpa: {$alpa} • Belum absen: {$belumAbsen}")
                 ->descriptionColor($alpa > 0 ? 'danger' : 'gray')
                 ->icon(Heroicon::OutlinedClock)
                 ->color($alpa > 0 ? 'danger' : 'gray')
-                ->url(DataKehadiran::getUrl())
-                ->extraAttributes(['style' => $cardStyle]),
+                ->url(DataKehadiran::getUrl()),
         ];
     }
 }

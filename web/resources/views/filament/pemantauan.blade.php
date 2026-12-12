@@ -1,4 +1,6 @@
 <x-filament-panels::page>
+    @include('filament.partials.nav-halaman')
+
     <style>
         .plita-monitor {
             display: flex;

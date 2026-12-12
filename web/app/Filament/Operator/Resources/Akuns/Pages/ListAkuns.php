@@ -10,6 +10,8 @@ class ListAkuns extends ListRecords
 {
     protected static string $resource = AkunResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected ?string $subheading = 'Kelola akun login Operator, Guru, dan Siswa serta status aktif/nonaktifnya.';
 
     protected function getHeaderActions(): array

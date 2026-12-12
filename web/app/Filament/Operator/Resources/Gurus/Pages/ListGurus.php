@@ -10,6 +10,8 @@ class ListGurus extends ListRecords
 {
     protected static string $resource = GuruResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected ?string $subheading = 'Daftar data guru beserta akun login dan kelas perwaliannya.';
 
     protected function getHeaderActions(): array

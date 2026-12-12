@@ -10,6 +10,8 @@ class ListSiswas extends ListRecords
 {
     protected static string $resource = SiswaResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected ?string $subheading = 'Daftar siswa, kelas, nomor WhatsApp orang tua, dan status persetujuan notifikasi.';
 
     protected function getHeaderActions(): array

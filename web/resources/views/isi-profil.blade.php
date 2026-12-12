@@ -16,7 +16,7 @@
     }
 
     .plita-profile-banner {
-        background: #fbf9f4;
+        background: linear-gradient(135deg, #fbf9f4 0%, #f3ece0 100%);
         border-bottom: 1px solid #ece5dc;
         padding: 22px 24px;
         display: flex;
