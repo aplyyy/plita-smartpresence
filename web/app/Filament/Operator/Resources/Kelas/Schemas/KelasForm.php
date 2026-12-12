@@ -11,7 +11,11 @@ class KelasForm
     {
         return $schema->components([
             TextInput::make('nama_kelas')->label('Nama Kelas')->required()->maxLength(20)->unique(ignoreRecord: true),
-            Select::make('id_guru')->label('Guru Kelas')->relationship('waliKelas', 'nama')->required(),
+            Select::make('id_guru')->label('Guru Kelas')
+                ->relationship('waliKelas', 'nama')
+                ->searchable()
+                ->preload()
+                ->required(),
         ]);
     }
 }
