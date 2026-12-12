@@ -10,9 +10,9 @@
         max-width: 720px;
         background: #ffffff;
         border: 1px solid #e6dfd6;
-        border-radius: 14px;
+        border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 6px 18px rgba(31, 26, 23, 0.05);
+        box-shadow: 0 8px 24px rgba(31, 26, 23, 0.06);
     }
 
     .plita-profile-banner {

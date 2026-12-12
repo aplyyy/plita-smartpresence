@@ -4,13 +4,13 @@
             height: 100%;
             background: linear-gradient(135deg, #8b0000 0%, #bb080b 65%, #991b1b 100%);
             color: #ffffff;
-            border-radius: 12px;
-            padding: 16px 20px;
-            box-shadow: 0 4px 14px rgba(139, 0, 0, 0.14);
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 8px 22px rgba(139, 0, 0, 0.15);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
         }
 
         .plita-panel-top {

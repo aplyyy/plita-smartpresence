@@ -10,8 +10,9 @@
             background: #ffffff;
             border: 1px solid #e6dfd6;
             border-top: 3px solid #bb080b;
-            border-radius: 12px;
-            padding: 18px 20px;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 14px rgba(31, 26, 23, 0.04);
         }
 
         .plita-rekap-form {

@@ -10,13 +10,14 @@
             background: #ffffff;
             border: 1px solid #e6dfd6;
             border-top: 3px solid #bb080b;
-            border-radius: 12px;
-            padding: 16px 20px;
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 4px 14px rgba(31, 26, 23, 0.04);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
         }
 
         .plita-filter-field {
