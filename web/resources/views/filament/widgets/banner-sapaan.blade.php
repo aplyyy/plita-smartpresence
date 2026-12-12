@@ -2,11 +2,13 @@
     <style>
         .plita-panel-card {
             height: 100%;
-            background: linear-gradient(135deg, #8b0000 0%, #bb080b 65%, #991b1b 100%);
-            color: #ffffff;
+            background: #ffffff;
+            color: #1f1a17;
+            border: 1px solid #e6dfd6;
+            border-top: 3px solid #bb080b;
             border-radius: 14px;
-            padding: 18px 22px;
-            box-shadow: 0 8px 22px rgba(139, 0, 0, 0.15);
+            padding: 18px 20px;
+            box-shadow: 0 4px 16px rgba(31, 26, 23, 0.05);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -31,14 +33,14 @@
         .plita-brand-mark {
             width: 44px;
             height: 44px;
-            border-radius: 10px;
-            background: #fbf9f4;
+            border-radius: 11px;
+            background: #f5f1e9;
+            border: 1px solid #e6dfd6;
             color: #8b0000;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         }
 
         .plita-brand-meta {
@@ -53,21 +55,21 @@
             font-size: 16px;
             font-weight: 700;
             line-height: 1.25;
-            color: #ffffff;
+            color: #1f1a17;
         }
 
         .plita-brand-sub {
             margin: 0;
             font-size: 12px;
-            color: #f5f1e9;
-            opacity: 0.95;
+            font-weight: 600;
+            color: #8b0000;
         }
 
         .plita-panel-date {
-            background: rgba(251, 249, 244, 0.16);
-            border: 1px solid rgba(251, 249, 244, 0.3);
-            color: #ffffff;
-            padding: 4px 10px;
+            background: #fbf9f4;
+            border: 1px solid #e6dfd6;
+            color: #4b3f39;
+            padding: 5px 11px;
             border-radius: 999px;
             font-size: 12px;
             font-weight: 600;
@@ -80,14 +82,14 @@
             justify-content: space-between;
             gap: 10px;
             flex-wrap: wrap;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            padding-top: 12px;
+            border-top: 1px solid #f0ede8;
         }
 
         .plita-panel-context {
             margin: 0;
             font-size: 13px;
-            color: #fbf9f4;
+            color: #5c4f47;
             font-weight: 500;
         }
 
@@ -100,23 +102,36 @@
         .plita-panel-btn {
             display: inline-flex;
             align-items: center;
-            padding: 6px 12px;
+            padding: 7px 13px;
             border-radius: 8px;
             font-size: 12px;
             font-weight: 600;
             text-decoration: none;
-            background: #fbf9f4;
-            color: #8b0000;
-            transition: background-color 0.15s ease;
+            background: #bb080b;
+            color: #ffffff;
+            border: 1px solid #bb080b;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
         .plita-panel-btn:hover {
-            background: #f0ede8;
+            background: #8b0000;
+            border-color: #8b0000;
+        }
+
+        .plita-panel-btn--secondary {
+            background: #f5f1e9;
+            color: #8b0000;
+            border-color: #e6dfd6;
+        }
+
+        .plita-panel-btn--secondary:hover {
+            background: #ebe4d8;
+            border-color: #d7cfc4;
         }
 
         @media (max-width: 640px) {
             .plita-panel-card {
-                padding: 14px 16px;
+                padding: 15px 16px;
             }
 
             .plita-panel-actions {
@@ -153,7 +168,10 @@
 
             <div class="plita-panel-actions">
                 @foreach ($this->aksi() as $tombol)
-                    <a href="{{ $tombol['url'] }}" class="plita-panel-btn">
+                    <a
+                        href="{{ $tombol['url'] }}"
+                        class="plita-panel-btn {{ $loop->first ? '' : 'plita-panel-btn--secondary' }}"
+                    >
                         {{ $tombol['label'] }}
                     </a>
                 @endforeach
