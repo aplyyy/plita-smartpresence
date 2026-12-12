@@ -1,18 +1,16 @@
 <x-filament-widgets::widget>
     <style>
         .plita-panel-card {
-            height: 100%;
             background: #ffffff;
             color: #1f1a17;
             border: 1px solid #e6dfd6;
-            border-top: 3px solid #bb080b;
-            border-radius: 14px;
-            padding: 18px 20px;
-            box-shadow: 0 4px 16px rgba(31, 26, 23, 0.05);
+            border-radius: 16px;
+            padding: 18px 22px;
+            box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
         }
 
         .plita-panel-top {
@@ -31,12 +29,12 @@
         }
 
         .plita-brand-mark {
-            width: 44px;
-            height: 44px;
-            border-radius: 11px;
-            background: #f5f1e9;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: #fbf9f4;
             border: 1px solid #e6dfd6;
-            color: #8b0000;
+            color: #991b1b;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -80,10 +78,10 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             padding-top: 12px;
-            border-top: 1px solid #f0ede8;
+            border-top: 1px solid #f2ede6;
         }
 
         .plita-panel-context {
@@ -91,6 +89,7 @@
             font-size: 13px;
             color: #5c4f47;
             font-weight: 500;
+            line-height: 1.4;
         }
 
         .plita-panel-actions {
@@ -102,14 +101,14 @@
         .plita-panel-btn {
             display: inline-flex;
             align-items: center;
-            padding: 7px 13px;
-            border-radius: 8px;
+            padding: 7px 14px;
+            border-radius: 10px;
             font-size: 12px;
             font-weight: 600;
             text-decoration: none;
-            background: #bb080b;
+            background: #991b1b;
             color: #ffffff;
-            border: 1px solid #bb080b;
+            border: 1px solid #991b1b;
             transition: background-color 0.15s ease, border-color 0.15s ease;
         }
 
@@ -119,19 +118,19 @@
         }
 
         .plita-panel-btn--secondary {
-            background: #f5f1e9;
+            background: #fbf9f4;
             color: #8b0000;
             border-color: #e6dfd6;
         }
 
         .plita-panel-btn--secondary:hover {
-            background: #ebe4d8;
+            background: #f5f1e9;
             border-color: #d7cfc4;
         }
 
         @media (max-width: 640px) {
             .plita-panel-card {
-                padding: 15px 16px;
+                padding: 16px;
             }
 
             .plita-panel-actions {
@@ -144,7 +143,7 @@
         <div class="plita-panel-top">
             <div class="plita-panel-brand">
                 <div class="plita-brand-mark" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="7" height="7" rx="1"/>
                         <rect x="14" y="3" width="7" height="7" rx="1"/>
                         <rect x="3" y="14" width="7" height="7" rx="1"/>

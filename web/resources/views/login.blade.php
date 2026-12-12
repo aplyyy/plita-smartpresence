@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk — PLITA SDN 3 Ciherang</title>
+    <title>Masuk &mdash; PLITA SDN 3 Ciherang</title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -15,8 +15,8 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             color: #1f1a17;
             background:
-                radial-gradient(circle at top left, rgba(187, 8, 11, 0.08), transparent 38%),
-                radial-gradient(circle at bottom right, rgba(139, 0, 0, 0.07), transparent 42%),
+                radial-gradient(circle at top left, rgba(187, 8, 11, 0.05), transparent 40%),
+                radial-gradient(circle at bottom right, rgba(139, 0, 0, 0.04), transparent 45%),
                 #f5f1e9;
             display: flex;
             flex-direction: column;
@@ -36,15 +36,15 @@
         .login-card {
             background: #ffffff;
             border: 1px solid #e6dfd6;
-            border-radius: 18px;
-            box-shadow: 0 14px 36px rgba(31, 26, 23, 0.08);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(31, 26, 23, 0.06);
             overflow: hidden;
         }
 
         .login-header {
-            background: linear-gradient(135deg, #8b0000 0%, #bb080b 65%, #991b1b 100%);
-            color: #ffffff;
-            padding: 26px 28px 24px;
+            background: #fbf9f4;
+            border-bottom: 1px solid #ece5dc;
+            padding: 26px 28px 22px;
             text-align: center;
             display: flex;
             flex-direction: column;
@@ -53,29 +53,31 @@
         }
 
         .login-logo {
-            width: 56px;
-            height: 56px;
+            width: 52px;
+            height: 52px;
             border-radius: 14px;
-            background: #fbf9f4;
-            color: #8b0000;
+            background: linear-gradient(135deg, #8b0000 0%, #bb080b 100%);
+            color: #fbf9f4;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.18);
         }
 
         .login-title {
             margin: 0;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 800;
             letter-spacing: 0.04em;
             line-height: 1.2;
+            color: #1f1a17;
         }
 
         .login-subtitle {
             margin: 0;
             font-size: 13px;
-            color: #f5f1e9;
+            font-weight: 600;
+            color: #8b0000;
             line-height: 1.4;
         }
 
@@ -84,7 +86,7 @@
         }
 
         .login-intro {
-            margin: 0 0 18px;
+            margin: 0 0 20px;
             font-size: 14px;
             color: #5c4f47;
             text-align: center;
@@ -128,10 +130,10 @@
             width: 100%;
             height: 44px;
             padding: 10px 14px 10px 40px;
-            font-size: 15px;
+            font-size: 14px;
             color: #1f1a17;
             background: #fbf9f4;
-            border: 1px solid #d7cfc4;
+            border: 1px solid #dfd7cc;
             border-radius: 10px;
             transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
@@ -139,8 +141,8 @@
         .login-input:focus {
             outline: none;
             background: #ffffff;
-            border-color: #bb080b;
-            box-shadow: 0 0 0 3px rgba(187, 8, 11, 0.14);
+            border-color: #991b1b;
+            box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
         }
 
         .login-error {
@@ -157,22 +159,22 @@
         .login-btn {
             margin-top: 4px;
             width: 100%;
-            height: 46px;
+            height: 44px;
             border: 0;
             border-radius: 10px;
-            background: linear-gradient(135deg, #8b0000 0%, #bb080b 100%);
+            background: #991b1b;
             color: #ffffff;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.02em;
             cursor: pointer;
-            box-shadow: 0 6px 14px rgba(139, 0, 0, 0.22);
-            transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 2px 8px rgba(139, 0, 0, 0.18);
+            transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
         }
 
         .login-btn:hover {
-            filter: brightness(1.06);
-            box-shadow: 0 8px 18px rgba(139, 0, 0, 0.28);
+            background: #8b0000;
+            box-shadow: 0 4px 12px rgba(139, 0, 0, 0.24);
         }
 
         .login-btn:active {
@@ -188,7 +190,7 @@
 
         @media (max-width: 480px) {
             .login-header {
-                padding: 22px 20px 20px;
+                padding: 22px 20px 18px;
             }
 
             .login-body {
@@ -202,7 +204,7 @@
         <section class="login-card">
             <header class="login-header">
                 <div class="login-logo" aria-hidden="true">
-                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <rect x="3" y="3" width="7" height="7" rx="1"/>
                         <rect x="14" y="3" width="7" height="7" rx="1"/>
                         <rect x="3" y="14" width="7" height="7" rx="1"/>
@@ -216,7 +218,7 @@
             </header>
 
             <div class="login-body">
-                <p class="login-intro">Silakan masuk menggunakan akun Operator atau Guru.</p>
+                <p class="login-intro">Masuk menggunakan akun Operator atau Guru untuk mengakses sistem.</p>
 
                 <form class="login-form" method="POST" action="/login">
                     @csrf
@@ -225,7 +227,7 @@
                         <label class="login-label" for="username">Username</label>
                         <div class="login-input-wrap">
                             <span class="login-input-icon" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
                                     <circle cx="12" cy="7" r="4"/>
                                 </svg>
@@ -248,7 +250,7 @@
                         <label class="login-label" for="password">Password</label>
                         <div class="login-input-wrap">
                             <span class="login-input-icon" aria-hidden="true">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
                                     <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                                 </svg>

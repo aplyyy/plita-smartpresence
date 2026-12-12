@@ -3,16 +3,15 @@
         .plita-rekap-wrap {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 18px;
         }
 
         .plita-rekap-card {
             background: #ffffff;
             border: 1px solid #e6dfd6;
-            border-top: 3px solid #bb080b;
-            border-radius: 14px;
-            padding: 20px 22px;
-            box-shadow: 0 4px 14px rgba(31, 26, 23, 0.04);
+            border-radius: 16px;
+            padding: 20px 24px;
+            box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
         }
 
         .plita-rekap-form {
@@ -37,37 +36,39 @@
         .plita-rekap-control {
             width: 100%;
             box-sizing: border-box;
-            min-height: 40px;
+            min-height: 42px;
             padding: 8px 12px;
             font-size: 14px;
             color: #1f1a17;
-            background: #f5f1e9;
-            border: 1px solid #d7cfc4;
-            border-radius: 8px;
+            background: #fbf9f4;
+            border: 1px solid #dfd7cc;
+            border-radius: 10px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
 
         .plita-rekap-control:focus {
-            outline: 2px solid #8b0000;
-            outline-offset: 1px;
+            outline: none;
             background: #ffffff;
+            border-color: #991b1b;
+            box-shadow: 0 0 0 3px rgba(153, 27, 27, 0.12);
         }
 
         .plita-rekap-readonly {
             display: flex;
             align-items: center;
-            min-height: 40px;
+            min-height: 42px;
             padding: 8px 12px;
             font-size: 14px;
             font-weight: 600;
             color: #4b3f39;
             background: #fbf9f4;
             border: 1px solid #e6dfd6;
-            border-radius: 8px;
+            border-radius: 10px;
         }
 
         .plita-rekap-error {
             font-size: 12px;
-            color: #8b0000;
+            color: #991b1b;
             font-weight: 600;
         }
 
@@ -78,35 +79,49 @@
 
         .plita-rekap-summary {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+            gap: 14px;
         }
 
         .plita-rekap-stat {
             background: #ffffff;
             border: 1px solid #e6dfd6;
-            border-radius: 12px;
-            padding: 14px 16px;
-            border-left: 4px solid #991b1b;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
 
-        .plita-rekap-stat--hadir { border-left-color: #15803d; }
-        .plita-rekap-stat--sakit { border-left-color: #b45309; }
-        .plita-rekap-stat--izin { border-left-color: #0369a1; }
-        .plita-rekap-stat--alpa { border-left-color: #991b1b; }
+        .plita-rekap-stat-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plita-rekap-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+
+        .plita-rekap-dot--hadir { background: #15803d; }
+        .plita-rekap-dot--sakit { background: #b45309; }
+        .plita-rekap-dot--izin { background: #0369a1; }
+        .plita-rekap-dot--alpa { background: #991b1b; }
 
         .plita-rekap-stat-label {
             font-size: 13px;
             font-weight: 600;
-            color: #6b5f57;
+            color: #5c4f47;
         }
 
         .plita-rekap-stat-value {
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
+            line-height: 1.15;
             color: #1f1a17;
             font-variant-numeric: tabular-nums;
         }
@@ -116,8 +131,8 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 16px;
         }
 
         .plita-rekap-title {
@@ -129,18 +144,20 @@
 
         .plita-rekap-period {
             font-size: 13px;
-            color: #5c4f47;
-            background: #f5f1e9;
+            color: #4b3f39;
+            background: #fbf9f4;
+            border: 1px solid #e6dfd6;
             padding: 6px 12px;
             border-radius: 999px;
             font-weight: 600;
         }
 
         .plita-rekap-empty {
-            background: #f5f1e9;
+            background: #fbf9f4;
+            border: 1px solid #e6dfd6;
             color: #4b3f39;
-            border-radius: 10px;
-            padding: 18px;
+            border-radius: 12px;
+            padding: 20px;
             text-align: center;
             font-size: 14px;
             font-weight: 500;
@@ -150,7 +167,7 @@
             width: 100%;
             overflow-x: auto;
             border: 1px solid #e6dfd6;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
         .plita-rekap-table {
@@ -164,17 +181,17 @@
         }
 
         .plita-rekap-table th {
-            background: #f5f1e9;
+            background: #fbf9f4;
             color: #3b2f2a;
             font-weight: 700;
-            padding: 12px 14px;
-            border-bottom: 2px solid #bb080b;
+            padding: 13px 16px;
+            border-bottom: 1px solid #e6dfd6;
             white-space: nowrap;
         }
 
         .plita-rekap-table td {
-            padding: 11px 14px;
-            border-bottom: 1px solid #ede7df;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0ede8;
         }
 
         .plita-rekap-table tbody tr:hover {
@@ -184,7 +201,7 @@
         .plita-rekap-table tfoot td {
             background: #fbf9f4;
             font-weight: 700;
-            border-top: 2px solid #e6dfd6;
+            border-top: 1px solid #e6dfd6;
             border-bottom: 0;
         }
 
@@ -195,6 +212,10 @@
         }
 
         @media (max-width: 640px) {
+            .plita-rekap-card {
+                padding: 16px;
+            }
+
             .plita-rekap-actions {
                 width: 100%;
             }
@@ -266,20 +287,32 @@
             @php($totalAlpa = $baris->sum('alpa'))
 
             <div class="plita-rekap-summary">
-                <div class="plita-rekap-stat plita-rekap-stat--hadir">
-                    <span class="plita-rekap-stat-label">Total Hadir</span>
+                <div class="plita-rekap-stat">
+                    <div class="plita-rekap-stat-head">
+                        <span class="plita-rekap-dot plita-rekap-dot--hadir" aria-hidden="true"></span>
+                        <span class="plita-rekap-stat-label">Total Hadir</span>
+                    </div>
                     <strong class="plita-rekap-stat-value">{{ $totalHadir }}</strong>
                 </div>
-                <div class="plita-rekap-stat plita-rekap-stat--sakit">
-                    <span class="plita-rekap-stat-label">Total Sakit</span>
+                <div class="plita-rekap-stat">
+                    <div class="plita-rekap-stat-head">
+                        <span class="plita-rekap-dot plita-rekap-dot--sakit" aria-hidden="true"></span>
+                        <span class="plita-rekap-stat-label">Total Sakit</span>
+                    </div>
                     <strong class="plita-rekap-stat-value">{{ $totalSakit }}</strong>
                 </div>
-                <div class="plita-rekap-stat plita-rekap-stat--izin">
-                    <span class="plita-rekap-stat-label">Total Izin</span>
+                <div class="plita-rekap-stat">
+                    <div class="plita-rekap-stat-head">
+                        <span class="plita-rekap-dot plita-rekap-dot--izin" aria-hidden="true"></span>
+                        <span class="plita-rekap-stat-label">Total Izin</span>
+                    </div>
                     <strong class="plita-rekap-stat-value">{{ $totalIzin }}</strong>
                 </div>
-                <div class="plita-rekap-stat plita-rekap-stat--alpa">
-                    <span class="plita-rekap-stat-label">Total Alpa</span>
+                <div class="plita-rekap-stat">
+                    <div class="plita-rekap-stat-head">
+                        <span class="plita-rekap-dot plita-rekap-dot--alpa" aria-hidden="true"></span>
+                        <span class="plita-rekap-stat-label">Total Alpa</span>
+                    </div>
                     <strong class="plita-rekap-stat-value">{{ $totalAlpa }}</strong>
                 </div>
             </div>

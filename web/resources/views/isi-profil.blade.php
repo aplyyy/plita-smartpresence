@@ -12,12 +12,12 @@
         border: 1px solid #e6dfd6;
         border-radius: 16px;
         overflow: hidden;
-        box-shadow: 0 8px 24px rgba(31, 26, 23, 0.06);
+        box-shadow: 0 2px 10px rgba(31, 26, 23, 0.04);
     }
 
     .plita-profile-banner {
-        background: linear-gradient(135deg, #8b0000 0%, #bb080b 65%, #991b1b 100%);
-        color: #ffffff;
+        background: #fbf9f4;
+        border-bottom: 1px solid #ece5dc;
         padding: 22px 24px;
         display: flex;
         align-items: center;
@@ -34,17 +34,18 @@
     }
 
     .plita-profile-avatar {
-        width: 56px;
-        height: 56px;
+        width: 54px;
+        height: 54px;
         border-radius: 999px;
-        background: #fbf9f4;
-        color: #8b0000;
-        font-size: 22px;
+        background: linear-gradient(135deg, #8b0000 0%, #bb080b 100%);
+        color: #fbf9f4;
+        font-size: 21px;
         font-weight: 700;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        box-shadow: 0 4px 10px rgba(139, 0, 0, 0.16);
     }
 
     .plita-profile-heading {
@@ -59,7 +60,7 @@
         font-size: 19px;
         font-weight: 700;
         line-height: 1.3;
-        color: #ffffff;
+        color: #1f1a17;
     }
 
     .plita-profile-meta {
@@ -68,30 +69,31 @@
         gap: 8px;
         flex-wrap: wrap;
         font-size: 12px;
-        color: #f5f1e9;
+        color: #5c4f47;
+        font-weight: 500;
     }
 
     .plita-profile-role {
         display: inline-block;
-        background: rgba(251, 249, 244, 0.22);
-        color: #ffffff;
+        background: rgba(153, 27, 27, 0.1);
+        color: #8b0000;
         padding: 3px 10px;
         border-radius: 999px;
         font-size: 12px;
-        font-weight: 600;
+        font-weight: 700;
     }
 
     .plita-profile-body {
-        padding: 20px 24px;
+        padding: 22px 24px;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         gap: 14px;
     }
 
     .plita-profile-item {
-        background: #f5f1e9;
+        background: #fbf9f4;
         border: 1px solid #e6dfd6;
-        border-radius: 10px;
+        border-radius: 12px;
         padding: 14px 16px;
         display: flex;
         flex-direction: column;
@@ -116,7 +118,7 @@
     .plita-profile-footer {
         padding: 14px 24px;
         background: #fbf9f4;
-        border-top: 1px solid #e6dfd6;
+        border-top: 1px solid #ece5dc;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -126,7 +128,7 @@
 
     .plita-profile-school {
         font-size: 12px;
-        color: #6b5f57;
+        color: #8b0000;
         font-weight: 600;
     }
 
@@ -140,28 +142,29 @@
         display: inline-flex;
         align-items: center;
         padding: 8px 14px;
-        border-radius: 8px;
+        border-radius: 10px;
         font-size: 13px;
         font-weight: 600;
         text-decoration: none;
-        border: 1px solid #d7cfc4;
+        border: 1px solid #dfd7cc;
         background: #ffffff;
         color: #1f1a17;
         cursor: pointer;
+        transition: background-color 0.15s ease;
     }
 
     .plita-profile-btn:hover {
-        background: #f0ede8;
+        background: #f5f1e9;
     }
 
     .plita-profile-btn--danger {
-        background: #8b0000;
-        border-color: #8b0000;
+        background: #991b1b;
+        border-color: #991b1b;
         color: #ffffff;
     }
 
     .plita-profile-btn--danger:hover {
-        background: #991b1b;
+        background: #8b0000;
     }
 
     @media (max-width: 640px) {
