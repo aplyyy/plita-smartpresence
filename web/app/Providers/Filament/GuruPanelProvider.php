@@ -2,7 +2,8 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Widgets\{GrafikStatusHariIni, GrafikTujuhHari, RingkasanHariIni, Sapaan};
+use App\Filament\Widgets\PerKelas;
+use App\Filament\Widgets\RingkasanHariIni;
 use App\Http\Middleware\PanelAuthenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -28,6 +29,9 @@ class GuruPanelProvider extends PanelProvider
             ->darkMode(false)   // tampilan hanya dirancang untuk tema terang
             ->path('guru')
             ->brandName('PLITA')
+            ->brandLogo(fn () => view('filament.merek'))
+            ->brandLogoHeight('2.25rem')
+            ->topbar(false)
             ->colors([
                 'primary' => [
                     50 => '#fef2f2', 100 => '#fee2e2', 200 => '#fdc9ca', 300 => '#f99fa1',
@@ -41,12 +45,11 @@ class GuruPanelProvider extends PanelProvider
                 Dashboard::class,
             ])
             ->widgets([
-                Sapaan::class,
                 RingkasanHariIni::class,
-                GrafikTujuhHari::class,
-                GrafikStatusHariIni::class,
+                PerKelas::class,
             ])
             ->maxContentWidth(Width::Full)
+            ->renderHook(PanelsRenderHook::PAGE_START, fn () => view('filament.pengguna'))
             ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.gaya'))
             ->middleware([
                 DisableBladeIconComponents::class,

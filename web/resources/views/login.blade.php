@@ -35,23 +35,45 @@
         button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(187,8,11,.35) }
         .galat { color: #bb080b; margin: 0 0 8px }
         @media (max-width: 820px) { body { grid-template-columns: 1fr } .kartu, .pesan { display: none } .merah { padding: 32px 20px } h1 { font-size: 2.8rem } main { padding: 20px } }
+        .merah { align-items: flex-start; text-align: left; margin: 20px 0 20px 20px; border-radius: 28px; padding: 48px 56px }
+        .judul { position: relative; z-index: 1; display: grid; gap: 10px; max-width: 420px }
+        .judul p { line-height: 1.5 } .judul small { opacity: .85 }
+        .peraga { position: relative; z-index: 1; width: 420px; max-width: 100%; height: 310px }
+        .tali { position: absolute; left: 48px; top: 0; width: 8px; height: 110px; background: #f4a6a8; transform: rotate(-30deg); transform-origin: bottom; border-radius: 4px }
+        .tali.kanan { left: 100px; transform: rotate(30deg) }
+        .peraga .kartu { position: absolute; left: 0; top: 104px; width: 164px; padding: 0 0 12px; border-radius: 16px; text-align: center; overflow: hidden }
+        .peraga .kartu .atas { background: #bb080b; color: #fff; font-weight: 700; font-size: .8rem; padding: 9px }
+        .peraga .kartu svg { margin: 10px auto 8px } .peraga .kartu b, .peraga .kartu small { display: block } .peraga .kartu small { color: #7a6e6c; font-size: .75rem }
+        .peraga .pesan { position: absolute; left: 172px; top: 140px; display: flex; gap: 10px; align-items: center; font-size: .82rem; text-align: left; white-space: nowrap }
+        .peraga .pesan.dua { top: 208px; left: 160px; animation-delay: 1.2s }
+        .pesan i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #16a34a; color: #fff; font-style: normal }
+        .pesan.dua i { background: #bb080b } .pesan small { display: block; color: #7a6e6c }
+        @media (max-width: 820px) { .peraga { display: none } .merah { margin: 0; border-radius: 0; padding: 32px 24px } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
     </style>
 </head>
 <body>
     <section class="merah">
-        <div>
+        <div class="judul">
             <h1>PLITA</h1>
-            <div>Pemantauan Siswa Terpadu · SDN 3 Ciherang</div>
+            <b>Pemantauan Siswa Terpadu</b>
+            <p>Kartu QR siswa dipindai guru, orang tua langsung tahu lewat WhatsApp.</p>
+            <small>SDN 3 Ciherang</small>
         </div>
-        <div class="kartu" aria-hidden="true">
-            <svg viewBox="0 0 21 21" width="190" height="190" fill="#1f1a1a" shape-rendering="crispEdges">
+        <div class="peraga" aria-hidden="true">
+            <span class="tali"></span><span class="tali kanan"></span>
+            <div class="kartu">
+                <div class="atas">SDN 3 Ciherang</div>
+                <svg viewBox="0 0 21 21" width="130" height="130" fill="#1f1a1a" shape-rendering="crispEdges">
                 <path d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2z" fill-rule="evenodd"/>
                 <path d="M8 0h2v1H8zM11 1h2v2h-2zM8 3h1v3H8zM10 4h2v1h-2zM9 7h3v2H9zM0 8h2v2H0zM3 9h3v1H3zM13 8h2v3h-2zM17 8h4v1h-4zM6 10h4v2H6zM1 12h3v1H1zM16 11h3v3h-3zM9 13h2v3H9zM12 12h3v1h-3zM13 15h4v2h-4zM19 15h2v3h-2zM8 18h3v1H8zM12 19h2v2h-2zM16 19h3v2h-3z"/>
             </svg>
-            <span class="garis"></span>
+                <b>Ahmad Fauzi</b><small>Kelas 1</small>
+                <span class="garis"></span>
+            </div>
+            <div class="pesan"><i>✓</i><div><b>Ahmad sudah datang</b><small>WhatsApp orang tua · 06.48</small></div></div>
+            <div class="pesan dua"><i>✓</i><div><b>Ahmad sudah pulang</b><small>WhatsApp orang tua · 12.15</small></div></div>
         </div>
-        <div class="pesan" aria-hidden="true"><b>✓</b> Pesan WhatsApp terkirim ke orang tua</div>
     </section>
     <main>
         <form method="POST" action="/login">
