@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/ui.dart';
 import '../profil_screen.dart';
 import 'hari_ini_screen.dart';
 import 'scan_screen.dart';
@@ -20,7 +21,7 @@ class _BerandaGuruState extends State<BerandaGuru> {
     const layar = [ScanScreen(), HariIniScreen(), ProfilScreen()];
     return Scaffold(
       appBar: AppBar(title: const Text('PLITA - Guru')),
-      body: layar[_menu],
+      body: Muncul(key: ValueKey(_menu), child: layar[_menu]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _menu,
         onDestinationSelected: (i) => setState(() => _menu = i),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../core/ui.dart';
 import '../profil_screen.dart';
 import 'qr_screen.dart';
 import 'riwayat_screen.dart';
@@ -19,7 +20,7 @@ class _BerandaSiswaState extends State<BerandaSiswa> {
     const layar = [QrScreen(), RiwayatScreen(), ProfilScreen()];
     return Scaffold(
       appBar: AppBar(title: const Text('PLITA - Siswa')),
-      body: layar[_menu],
+      body: Muncul(key: ValueKey(_menu), child: layar[_menu]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _menu,
         onDestinationSelected: (i) => setState(() => _menu = i),

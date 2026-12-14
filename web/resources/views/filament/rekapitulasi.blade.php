@@ -1,5 +1,5 @@
 <x-filament-panels::page>
-    <form wire:submit="tampilkan" style="display:flex; gap:12px; flex-wrap:wrap">
+    <form wire:submit="tampilkan" class="plita-saring">
         <select wire:model="idKelas">
             <option value="">Pilih kelas</option>
             @foreach ($this->daftarKelas() as $id => $nama)
@@ -16,12 +16,14 @@
         @if ($baris->sum(fn ($s) => $s->hadir + $s->sakit + $s->izin + $s->alpa) === 0)
             <p>Tidak ada data pada periode itu.</p>
         @else
-            <style>
-                .rekap { width:100%; border-collapse:collapse; text-align:left; background:#fff; color:#111 }
-                .rekap th, .rekap td { padding:10px 14px; border-bottom:1px solid #e5e7eb }
-                .rekap th { background:#f9fafb }
-            </style>
-            <table class="rekap">
+            <div class="plita-deret">
+                @foreach (['hadir' => ['Hadir', '#16a34a'], 'sakit' => ['Sakit', '#d97706'], 'izin' => ['Izin', '#2563eb'], 'alpa' => ['Alpa', '#bb080b']] as $kunci => [$judul, $warna])
+                    <div class="plita-angka" style="--warna: {{ $warna }}">
+                        <span>{{ $judul }}</span><strong>{{ $baris->sum($kunci) }}</strong>
+                    </div>
+                @endforeach
+            </div>
+            <table class="plita-tabel">
                 <tr><th>NIS</th><th>Nama</th><th>Hadir</th><th>Sakit</th><th>Izin</th><th>Alpa</th></tr>
                 @foreach ($baris as $s)
                     <tr>

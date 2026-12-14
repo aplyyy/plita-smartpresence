@@ -41,10 +41,7 @@ class KehadiranController extends Controller
 
         abort_unless($this->siswaKelas($request)->whereKey($siswa)->exists(), 403);
 
-        Kehadiran::updateOrCreate(
-            ['id_siswa' => $siswa, 'tanggal' => today()->toDateString()],
-            $data + ['id_guru' => $request->user()->guru->id_guru],
-        );
+        Kehadiran::ubahStatus($siswa, today()->toDateString(), $data, $request->user()->guru->id_guru);
 
         return response()->noContent();
     }

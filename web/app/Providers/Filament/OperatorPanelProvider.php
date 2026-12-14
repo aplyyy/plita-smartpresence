@@ -2,6 +2,7 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\{GrafikStatusHariIni, GrafikTujuhHari, RingkasanHariIni, Sapaan};
 use App\Http\Middleware\PanelAuthenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -9,7 +10,8 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Widgets\AccountWidget;
+use Filament\Support\Enums\Width;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -24,6 +26,7 @@ class OperatorPanelProvider extends PanelProvider
         return $panel
             ->default()
             ->id('operator')
+            ->darkMode(false)   // tampilan hanya dirancang untuk tema terang
             ->path('operator')
             ->brandName('PLITA')
             ->colors([
@@ -38,10 +41,14 @@ class OperatorPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Operator/Widgets'), for: 'App\Filament\Operator\Widgets')
             ->widgets([
-                AccountWidget::class,
+                Sapaan::class,
+                RingkasanHariIni::class,
+                GrafikTujuhHari::class,
+                GrafikStatusHariIni::class,
             ])
+            ->maxContentWidth(Width::Full)
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.gaya'))
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

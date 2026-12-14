@@ -30,10 +30,7 @@ class DataKehadiran extends \App\Filament\Operator\Pages\Pemantauan
                     abort_unless($this->siswaTerlihat()->whereKey($record->getKey())->exists(), 403);
                     abort_if($this->tanggal > today()->toDateString(), 422);
 
-                    Kehadiran::updateOrCreate(
-                        ['id_siswa' => $record->id_siswa, 'tanggal' => $this->tanggal],
-                        $data + ['id_guru' => auth()->user()->guru->id_guru],
-                    );
+                    Kehadiran::ubahStatus($record->id_siswa, $this->tanggal, $data, auth()->user()->guru->id_guru);
                 }),
         ]);
     }

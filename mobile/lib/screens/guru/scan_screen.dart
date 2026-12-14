@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../core/config.dart';
+import '../../core/ui.dart';
 import '../../services/api.dart';
 
 class ScanScreen extends StatefulWidget {
@@ -12,12 +13,15 @@ class ScanScreen extends StatefulWidget {
   State<ScanScreen> createState() => _ScanScreenState();
 }
 
-class _ScanScreenState extends State<ScanScreen> {
+class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateMixin {
   late final _kamera = MobileScannerController(formats: const [BarcodeFormat.qrCode]);
+  late final _garis = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))
+    ..repeat(reverse: true);
   final _terakhir = <String, DateTime>{};
   String _jenis = 'datang';
   String _hasil = 'Arahkan kamera ke kartu siswa';
-  Color _warna = Colors.white;
+  bool? _berhasil;
+  int _nomor = 0;
   bool _sibuk = false;
 
   Future<void> _terbaca(BarcodeCapture tangkapan) async {
@@ -45,51 +49,121 @@ class _ScanScreenState extends State<ScanScreen> {
     berhasil ? HapticFeedback.mediumImpact() : HapticFeedback.vibrate();
     setState(() {
       _hasil = pesan;
-      _warna = berhasil ? Colors.green.shade100 : Colors.red.shade100;
+      _berhasil = berhasil;
+      _nomor++;
     });
   }
 
   @override
   void dispose() {
+    _garis.dispose();
     if (bisaPindaiKamera) _kamera.dispose();
     super.dispose();
+  }
+
+  /// Bingkai bidik dan garis merah yang bergerak di atas kamera.
+  Widget _bidik() => IgnorePointer(
+        child: Center(
+          child: FractionallySizedBox(
+            widthFactor: 0.7,
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.white, width: 3),
+                  borderRadius: BorderRadius.circular(24),
+                ),
+                child: AnimatedBuilder(
+                  animation: _garis,
+                  builder: (_, anak) => Align(
+                    alignment: Alignment(0, Curves.easeInOut.transform(_garis.value) * 1.7 - 0.85),
+                    child: anak,
+                  ),
+                  child: Container(
+                    height: 4,
+                    margin: const EdgeInsets.symmetric(horizontal: 14),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFF4B50),
+                      borderRadius: BorderRadius.circular(2),
+                      boxShadow: const [BoxShadow(color: Color(0xFFFF4B50), blurRadius: 16, spreadRadius: 2)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _kartuHasil() {
+    final warna = switch (_berhasil) { true => warnaStatus('hadir'), false => merah, null => redup };
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 450),
+      switchInCurve: Curves.easeOutBack,
+      transitionBuilder: (anak, a) => ScaleTransition(scale: a, child: anak),
+      child: Container(
+        key: ValueKey(_nomor),
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Color.alphaBlend(warna.withValues(alpha: 0.12), Colors.white),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              switch (_berhasil) { true => Icons.check_circle, false => Icons.error, null => Icons.badge_outlined },
+              size: 40,
+              color: warna,
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(_hasil, style: const TextStyle(fontSize: 16, color: tinta))),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (!bisaPindaiKamera) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'Scan kartu dilakukan di HP, web, atau Mac. '
-            'Di komputer ini gunakan menu Hari ini.',
-            textAlign: TextAlign.center,
-          ),
-        ),
+      return const Kosong(
+        'Scan kartu dilakukan di HP, web, atau Mac. Di komputer ini gunakan menu Hari ini.',
+        ikon: Icons.no_photography_outlined,
       );
     }
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.all(12),
-          child: SegmentedButton<String>(
-            segments: const [
-              ButtonSegment(value: 'datang', label: Text('Datang')),
-              ButtonSegment(value: 'pulang', label: Text('Pulang')),
-            ],
-            selected: {_jenis},
-            onSelectionChanged: (pilih) => setState(() => _jenis = pilih.first),
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<String>(
+              segments: const [
+                ButtonSegment(value: 'datang', icon: Icon(Icons.login), label: Text('Datang')),
+                ButtonSegment(value: 'pulang', icon: Icon(Icons.logout), label: Text('Pulang')),
+              ],
+              selected: {_jenis},
+              onSelectionChanged: (pilih) => setState(() => _jenis = pilih.first),
+            ),
           ),
-        ),
-        Expanded(child: MobileScanner(controller: _kamera, onDetect: _terbaca)),
-        Container(
-          width: double.infinity,
-          color: _warna,
-          padding: const EdgeInsets.all(20),
-          child: Text(_hasil, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
-        ),
-      ],
+          const SizedBox(height: 12),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: ColoredBox(
+                color: const Color(0xFF1B1212),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [MobileScanner(controller: _kamera, onDetect: _terbaca), _bidik()],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          _kartuHasil(),
+        ],
+      ),
     );
   }
 }
