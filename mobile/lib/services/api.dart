@@ -85,6 +85,6 @@ class Api {
   static Future<String> scan(String kode, String jenis) async =>
       (await _minta('POST', '/scan', {'kode': kode, 'jenis': jenis}))['pesan'] as String;
 
-  static Future<void> ubahStatus(int idSiswa, String status) async =>
-      _minta('PUT', '/kehadiran/$idSiswa', {'status': status});
+  static Future<void> ubahStatus(int idSiswa, String status, [String? keterangan]) async =>
+      _minta('PUT', '/kehadiran/$idSiswa', {'status': status, 'keterangan': keterangan ?? ''});
 }

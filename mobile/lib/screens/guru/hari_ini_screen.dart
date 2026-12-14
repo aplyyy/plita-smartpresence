@@ -435,7 +435,7 @@ class _SheetUbahStatusState extends State<_SheetUbahStatus> {
       _galat = null;
     });
     try {
-      await Api.ubahStatus(widget.idSiswa, _status);
+      await Api.ubahStatus(widget.idSiswa, _status, _keterangan.text.trim());
       if (!mounted) return;
       Navigator.pop(context, true);
     } on GagalApi catch (e) {
