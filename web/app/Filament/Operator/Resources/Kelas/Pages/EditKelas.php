@@ -12,6 +12,8 @@ class EditKelas extends EditRecord
 {
     protected static string $resource = KelasResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected function getHeaderActions(): array
     {
         return [

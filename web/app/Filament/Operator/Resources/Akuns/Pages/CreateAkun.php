@@ -8,4 +8,6 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateAkun extends CreateRecord
 {
     protected static string $resource = AkunResource::class;
+
+    protected string $view = 'filament.halaman-resource';
 }
