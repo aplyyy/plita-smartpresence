@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/config.dart';
+import '../../core/ui.dart';
 import '../../models/kehadiran.dart';
 import '../../services/api.dart';
 
@@ -307,48 +308,51 @@ class _KartuRingkasan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final total = hitung.hadir + hitung.sakit + hitung.izin + hitung.alpa + hitung.belumAbsen;
     final item = [
-      ('Hadir', hitung.hadir, Colors.green.shade700),
-      ('Sakit', hitung.sakit, Colors.orange.shade800),
-      ('Izin', hitung.izin, Colors.blue.shade700),
+      ('Hadir', hitung.hadir, warnaStatus('hadir')),
+      ('Sakit', hitung.sakit, warnaStatus('sakit')),
+      ('Izin', hitung.izin, warnaStatus('izin')),
       ('Alpa', hitung.alpa, merah),
-      ('Belum', hitung.belumAbsen, Colors.grey.shade700),
     ];
 
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE0DBD3)),
-      ),
-      child: Row(
-        children: [
-          for (final d in item)
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${d.$2}',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: d.$3,
-                    ),
+    return Column(
+      children: [
+        KepalaMerah(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${total - hitung.belumAbsen} dari $total siswa tercatat',
+                  style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text(tanggalPanjang(DateTime.now()), style: const TextStyle(color: Colors.white70)),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            for (final (i, d) in item.indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(d.$3.withValues(alpha: 0.12), Colors.white),
+                    borderRadius: BorderRadius.circular(18),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    d.$1,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
+                  child: Column(
+                    children: [
+                      Text('${d.$2}', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: d.$3)),
+                      Text(d.$1, style: TextStyle(fontSize: 11, color: d.$3)),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-        ],
-      ),
+            ],
+          ],
+        ),
+      ],
     );
   }
 }
@@ -361,138 +365,42 @@ class _KartuSiswa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final gaya = _gayaStatus(kehadiran.status);
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE0DBD3)),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      kehadiran.nama ?? '-',
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 4,
-                      children: [
-                        _JamInfo(
-                          ikon: Icons.login_rounded,
-                          label: 'Datang ${kehadiran.jamDatang ?? '-'}',
-                        ),
-                        _JamInfo(
-                          ikon: Icons.logout_rounded,
-                          label: 'Pulang ${kehadiran.jamPulang ?? '-'}',
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                  color: gaya.latar,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  gaya.label,
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: gaya.teks,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [BoxShadow(color: Color(0x14590F0F), blurRadius: 18, offset: Offset(0, 6))],
+      ),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Inisial(kehadiran.nama ?? '-'),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(kehadiran.nama ?? '-',
+                          style: const TextStyle(fontWeight: FontWeight.w700, color: tinta)),
+                      Text(kehadiran.jam, style: const TextStyle(fontSize: 12, color: redup)),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: 4),
-              const Icon(Icons.chevron_right, color: Colors.black38, size: 20),
-            ],
+                const SizedBox(width: 10),
+                LencanaStatus(kehadiran.status),
+              ],
+            ),
           ),
         ),
       ),
     );
   }
-}
-
-class _JamInfo extends StatelessWidget {
-  const _JamInfo({required this.ikon, required this.label});
-
-  final IconData ikon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(ikon, size: 14, color: Colors.black45),
-        const SizedBox(width: 4),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12.5, color: Colors.black54),
-        ),
-      ],
-    );
-  }
-}
-
-class _GayaStatus {
-  const _GayaStatus({
-    required this.label,
-    required this.teks,
-    required this.latar,
-  });
-
-  final String label;
-  final Color teks;
-  final Color latar;
-}
-
-_GayaStatus _gayaStatus(String? status) {
-  return switch (status?.toLowerCase()) {
-    'hadir' => _GayaStatus(
-        label: 'Hadir',
-        teks: Colors.green.shade800,
-        latar: Colors.green.shade50,
-      ),
-    'sakit' => _GayaStatus(
-        label: 'Sakit',
-        teks: Colors.orange.shade900,
-        latar: Colors.orange.shade50,
-      ),
-    'izin' => _GayaStatus(
-        label: 'Izin',
-        teks: Colors.blue.shade800,
-        latar: Colors.blue.shade50,
-      ),
-    'alpa' => _GayaStatus(
-        label: 'Alpa',
-        teks: merah,
-        latar: merah.withValues(alpha: 0.1),
-      ),
-    _ => _GayaStatus(
-        label: 'Belum Absen',
-        teks: Colors.grey.shade700,
-        latar: Colors.grey.shade200,
-      ),
-  };
 }
 
 class _SheetUbahStatus extends StatefulWidget {

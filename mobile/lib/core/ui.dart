@@ -84,6 +84,88 @@ class AngkaNaik extends StatelessWidget {
       );
 }
 
+/// Bilah atas merah dengan sudut bawah membulat, sesuai desain Figma.
+class BilahPlita extends StatelessWidget implements PreferredSizeWidget {
+  const BilahPlita(this.judul, {super.key});
+
+  final String judul;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(64);
+
+  @override
+  Widget build(BuildContext context) => AppBar(
+        automaticallyImplyLeading: false,
+        toolbarHeight: 64,
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.white,
+        title: Text(judul, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20)),
+        flexibleSpace: ClipRRect(
+          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+          child: DecoratedBox(
+            decoration: const BoxDecoration(gradient: gradasiMerah),
+            child: Stack(
+              children: [
+                Positioned(
+                  right: -34,
+                  top: -52,
+                  child: Container(
+                    width: 150,
+                    height: 150,
+                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x14FFFFFF)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+}
+
+/// Menu bawah putih melayang dengan penanda merah muda.
+class NavPlita extends StatelessWidget {
+  const NavPlita({super.key, required this.pilih, required this.saatPilih, required this.menu});
+
+  final int pilih;
+  final ValueChanged<int> saatPilih;
+  final List<(IconData, String)> menu;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+        child: Container(
+          margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: const [BoxShadow(color: Color(0x1F590F0F), blurRadius: 20, offset: Offset(0, 6))],
+          ),
+          child: NavigationBarTheme(
+            data: NavigationBarThemeData(
+              labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
+                    fontSize: 12,
+                    color: s.contains(WidgetState.selected) ? merah : redup,
+                    fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
+                  )),
+              iconTheme: WidgetStateProperty.resolveWith(
+                  (s) => IconThemeData(color: s.contains(WidgetState.selected) ? merah : redup)),
+            ),
+            child: NavigationBar(
+              height: 64,
+              elevation: 0,
+              backgroundColor: Colors.white,
+              indicatorColor: merah.withValues(alpha: 0.12),
+              selectedIndex: pilih,
+              onDestinationSelected: saatPilih,
+              destinations: [
+                for (final (ikon, label) in menu) NavigationDestination(icon: Icon(ikon), label: label),
+              ],
+            ),
+          ),
+        ),
+      );
+}
+
 class Kartu extends StatelessWidget {
   const Kartu({super.key, required this.child, this.padding = const EdgeInsets.all(14)});
 
@@ -174,14 +256,7 @@ class LencanaStatus extends StatelessWidget {
         color: warna.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(99),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(ikonStatus(status), size: 14, color: warna),
-          const SizedBox(width: 4),
-          Text(judulStatus(status), style: TextStyle(color: warna, fontSize: 12, fontWeight: FontWeight.w600)),
-        ],
-      ),
+      child: Text(judulStatus(status), style: TextStyle(color: warna, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 }
@@ -209,7 +284,6 @@ class RingkasanStatus extends StatelessWidget {
                 ),
                 child: Column(
                   children: [
-                    Icon(ikonStatus(s), size: 18, color: warnaStatus(s)),
                     AngkaNaik(
                       status.where((x) => x == s).length,
                       style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: warnaStatus(s)),

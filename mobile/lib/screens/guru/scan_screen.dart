@@ -136,15 +136,30 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
       padding: const EdgeInsets.all(12),
       child: Column(
         children: [
-          SizedBox(
-            width: double.infinity,
-            child: SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'datang', icon: Icon(Icons.login), label: Text('Datang')),
-                ButtonSegment(value: 'pulang', icon: Icon(Icons.logout), label: Text('Pulang')),
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(99)),
+            child: Row(
+              children: [
+                for (final (nilai, label) in const [('datang', 'Datang'), ('pulang', 'Pulang')])
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => setState(() => _jenis = nilai),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 220),
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: _jenis == nilai ? merah : Colors.transparent,
+                          borderRadius: BorderRadius.circular(99),
+                        ),
+                        child: Text(label,
+                            style: TextStyle(
+                                color: _jenis == nilai ? Colors.white : tinta, fontWeight: FontWeight.w700)),
+                      ),
+                    ),
+                  ),
               ],
-              selected: {_jenis},
-              onSelectionChanged: (pilih) => setState(() => _jenis = pilih.first),
             ),
           ),
           const SizedBox(height: 12),

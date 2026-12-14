@@ -43,21 +43,12 @@ class _QrScreenState extends State<QrScreen> with SingleTickerProviderStateMixin
           final k = s.data;
           return Muncul(
             child: Kartu(
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(ikonStatus(k?.status), size: 36, color: warnaStatus(k?.status)),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Hari ini: ${judulStatus(k?.status)}',
-                            style: const TextStyle(fontWeight: FontWeight.w700, color: tinta)),
-                        Text(k?.jam ?? 'Tunjukkan kartu ke guru.',
-                            style: const TextStyle(fontSize: 12, color: redup)),
-                      ],
-                    ),
-                  ),
+                  Text('Hari ini: ${judulStatus(k?.status)}',
+                      style: TextStyle(fontWeight: FontWeight.w700, color: warnaStatus(k?.status))),
+                  Text(k?.jam ?? 'Tunjukkan kartu ke guru.', style: const TextStyle(fontSize: 12, color: redup)),
                 ],
               ),
             ),
@@ -78,66 +69,57 @@ class _QrScreenState extends State<QrScreen> with SingleTickerProviderStateMixin
           padding: const EdgeInsets.all(12),
           children: [
             Muncul(
-              child: KepalaMerah(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
-                child: Column(
-                  children: [
-                    Text('Selamat datang, ${'${d['nama']}'.split(' ').first}!',
-                        style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800)),
-                    const Text('Kartu QR pribadi Anda', style: TextStyle(color: Colors.white70)),
-                    const SizedBox(height: 18),
-                    AnimatedBuilder(
-                      animation: _denyut,
-                      builder: (_, anak) {
-                        final t = diam ? 0.0 : Curves.easeInOut.transform(_denyut.value);
-                        return Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(28),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.white.withValues(alpha: 0.15 + 0.35 * t),
-                                blurRadius: 10 + 24 * t,
-                                spreadRadius: 6 * t,
-                              ),
-                            ],
-                          ),
-                          child: anak,
-                        );
-                      },
-                      child: QrImageView(data: d['kode'] as String, size: 240, backgroundColor: Colors.white),
-                    ),
-                    const SizedBox(height: 18),
-                    Text('${d['nama']}',
-                        style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
-                    Text('${d['kelas']}', style: const TextStyle(color: Colors.white70)),
-                  ],
-                ),
+              child: Column(
+                children: [
+                  const SizedBox(height: 14),
+                  Text('Selamat datang, ${'${d['nama']}'.split(' ').first}!',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: tinta, fontSize: 24, fontWeight: FontWeight.w800)),
+                  const Text('Kartu QR pribadi Anda', style: TextStyle(color: redup)),
+                  const SizedBox(height: 16),
+                  AnimatedBuilder(
+                    animation: _denyut,
+                    builder: (_, anak) {
+                      final t = diam ? 0.0 : Curves.easeInOut.transform(_denyut.value);
+                      return Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(28),
+                          border: Border.all(color: const Color(0xFFF3CDCD), width: 3),
+                          boxShadow: [
+                            BoxShadow(
+                              color: merah.withValues(alpha: 0.08 + 0.14 * t),
+                              blurRadius: 16 + 16 * t,
+                              offset: const Offset(0, 8),
+                            ),
+                          ],
+                        ),
+                        child: anak,
+                      );
+                    },
+                    child: QrImageView(data: d['kode'] as String, size: 240, backgroundColor: Colors.white),
+                  ),
+                  const SizedBox(height: 16),
+                  Text('${d['nama']}',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: tinta, fontSize: 20, fontWeight: FontWeight.w800)),
+                  Text('${d['kelas']}', style: const TextStyle(color: redup)),
+                  const SizedBox(height: 6),
+                  const Text('Tunjukkan ke guru bila kartu tertinggal', style: TextStyle(color: redup, fontSize: 12)),
+                ],
               ),
             ),
             const SizedBox(height: 10),
             _statusHariIni(),
             Muncul(
               urutan: 3,
-              child: Kartu(
+              child: const Kartu(
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (final (ikon, teks) in [
-                      (Icons.badge_outlined, 'Pakai kartu di lanyard setiap ke sekolah.'),
-                      (Icons.qr_code_scanner, 'Guru memindai saat datang dan pulang.'),
-                      (Icons.chat_outlined, 'Orang tua mendapat pesan WhatsApp.'),
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Row(
-                          children: [
-                            Icon(ikon, color: merah),
-                            const SizedBox(width: 12),
-                            Expanded(child: Text(teks, style: const TextStyle(color: tinta))),
-                          ],
-                        ),
-                      ),
+                    Text('Cara memakai kartu', style: TextStyle(fontWeight: FontWeight.w700, color: tinta)),
+                    Text('Bawa kartu setiap hari ke sekolah.', style: TextStyle(fontSize: 12, color: redup)),
                   ],
                 ),
               ),

@@ -14,6 +14,15 @@ class ProfilScreen extends StatefulWidget {
 class _ProfilScreenState extends State<ProfilScreen> {
   late final Future<dynamic> _data = Api.ambil('/profil');
 
+  String _inisial(String nama) => nama
+      .split(',')
+      .first
+      .split(' ')
+      .where((k) => k.isNotEmpty)
+      .take(2)
+      .map((k) => k[0].toUpperCase())
+      .join();
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -25,61 +34,63 @@ class _ProfilScreenState extends State<ProfilScreen> {
         return ListView(
           padding: const EdgeInsets.all(12),
           children: [
+            const SizedBox(height: 8),
             Muncul(
-              child: KepalaMerah(
-                padding: const EdgeInsets.symmetric(vertical: 30, horizontal: 20),
+              child: Center(
+                child: Container(
+                  width: 92,
+                  height: 92,
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
+                  child: Text(_inisial('${d['nama']}'),
+                      style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w800)),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Muncul(
+              urutan: 1,
+              child: Kartu(
+                padding: const EdgeInsets.all(20),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    CircleAvatar(
-                      radius: 52,
-                      backgroundColor: Colors.white,
-                      child: Inisial('${d['nama']}', ukuran: 92),
-                    ),
-                    const SizedBox(height: 14),
-                    Text('${d['nama']}',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                    Text('${d['peran']} · SDN 3 Ciherang', style: const TextStyle(color: Colors.white70)),
+                    for (final (judul, isi) in [
+                      ('Nama', d['nama']),
+                      (d['peran'] == 'guru' ? 'NIP' : 'NIS', d['nomor']),
+                      ('Peran', judulStatus('${d['peran']}')),
+                      ('Kelas', d['kelas']),
+                    ]) ...[
+                      Text(judul, style: const TextStyle(fontSize: 12, color: redup)),
+                      Text('${isi ?? '-'}', style: const TextStyle(fontWeight: FontWeight.w700, color: tinta)),
+                      const SizedBox(height: 10),
+                    ],
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: 10),
-            for (final (i, (ikon, judul, isi)) in [
-              (Icons.person_outline, 'Nama', d['nama']),
-              (Icons.tag, 'NIP atau NIS', d['nomor']),
-              (Icons.verified_user_outlined, 'Peran', d['peran']),
-              (Icons.meeting_room_outlined, 'Kelas', d['kelas']),
-            ].indexed)
-              Muncul(
-                urutan: i + 1,
-                child: Kartu(
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        backgroundColor: merah.withValues(alpha: 0.1),
-                        child: Icon(ikon, color: merah),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(judul, style: const TextStyle(fontSize: 12, color: redup)),
-                            Text('$isi', style: const TextStyle(fontWeight: FontWeight.w700, color: tinta)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+            OutlinedButton(
+              onPressed: Api.logout,
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                side: const BorderSide(color: merah),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+              child: const Text('Keluar'),
+            ),
+            const SizedBox(height: 12),
+            const Muncul(
+              urutan: 2,
+              child: KepalaMerah(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('SDN 3 Ciherang',
+                        style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
+                    Text('Pemantauan Siswa Terpadu', style: TextStyle(color: Colors.white70)),
+                  ],
                 ),
               ),
-            const SizedBox(height: 6),
-            OutlinedButton.icon(
-              onPressed: Api.logout,
-              icon: const Icon(Icons.logout),
-              label: const Text('Keluar'),
-              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
             ),
           ],
         );

@@ -28,69 +28,28 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
         _data = _muat();
       });
 
-  Widget _persentase(List<Kehadiran> semua) {
-    final hadir = semua.where((k) => k.status == 'hadir').length;
-    final bagian = hadir / semua.length;
-    return KepalaMerah(
-      child: Row(
-        children: [
-          SizedBox(
-            width: 92,
-            height: 92,
-            child: TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0, end: bagian),
-              duration: const Duration(milliseconds: 1000),
-              curve: Curves.easeOutCubic,
-              builder: (_, v, _) => Stack(
-                fit: StackFit.expand,
-                children: [
-                  CircularProgressIndicator(
-                    value: v,
-                    strokeWidth: 10,
-                    strokeCap: StrokeCap.round,
-                    color: Colors.white,
-                    backgroundColor: Colors.white24,
-                  ),
-                  Center(
-                    child: Text('${(v * 100).round()}%',
-                        style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(width: 18),
-          Expanded(
-            child: Text('Hadir $hadir dari ${semua.length} hari tercatat',
-                style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700)),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _baris(Kehadiran k) {
     final t = DateTime.tryParse(k.tanggal ?? '')?.toLocal();
     return Kartu(
       child: Row(
         children: [
           Container(
-            width: 48,
-            height: 48,
+            width: 46,
+            height: 46,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: warnaStatus(k.status).withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(16),
-            ),
+            decoration: BoxDecoration(color: merah.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(14)),
             child: Text('${t?.day ?? '-'}',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: warnaStatus(k.status))),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: merah)),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(t == null ? '${k.tanggal}' : namaHari[t.weekday - 1],
+                Text(
+                    t == null
+                        ? '${k.tanggal}'
+                        : '${namaHari[t.weekday - 1]}, ${t.day} ${namaBulan[t.month - 1].substring(0, 3)}',
                     style: const TextStyle(fontWeight: FontWeight.w700, color: tinta)),
                 Text(k.jam, style: const TextStyle(fontSize: 12, color: redup)),
               ],
@@ -108,10 +67,10 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-          child: Kartu(
-            padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 4),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 IconButton(onPressed: () => _geser(-1), icon: const Icon(Icons.chevron_left, color: merah)),
                 AnimatedSwitcher(
@@ -141,8 +100,6 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
                 key: ValueKey(_kunci),
                 padding: const EdgeInsets.all(12),
                 children: [
-                  Muncul(child: _persentase(semua)),
-                  const SizedBox(height: 10),
                   RingkasanStatus(semua.map((k) => k.status)),
                   const SizedBox(height: 14),
                   for (final (i, k) in semua.indexed) Muncul(urutan: i + 2, child: _baris(k)),

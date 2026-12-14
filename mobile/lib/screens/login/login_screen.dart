@@ -58,7 +58,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         prefixIcon: Icon(ikon),
         suffixIcon: akhir,
         filled: true,
-        fillColor: krem.withValues(alpha: 0.6),
+        fillColor: Colors.white,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
       );
 
@@ -66,67 +66,49 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final diam = MediaQuery.of(context).disableAnimations;
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, ukuran) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: ukuran.maxHeight),
-            child: IntrinsicHeight(
+      appBar: const BilahPlita('PLITA'),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Muncul(
+            child: Container(
+              height: 220,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFFFDEDEC), Color(0xFFFBD9D7)]),
+                borderRadius: BorderRadius.circular(28),
+              ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Expanded(
+                  AnimatedBuilder(
+                    animation: _melayang,
+                    builder: (_, anak) => Transform.translate(
+                      offset: Offset(0, diam ? 0 : -8 * Curves.easeInOut.transform(_melayang.value)),
+                      child: anak,
+                    ),
                     child: Container(
-                      decoration: const BoxDecoration(
-                        gradient: gradasiMerah,
-                        borderRadius: BorderRadius.vertical(bottom: Radius.circular(40)),
-                      ),
-                      padding: const EdgeInsets.fromLTRB(24, 56, 24, 28),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          AnimatedBuilder(
-                            animation: _melayang,
-                            builder: (_, anak) => Transform.translate(
-                              offset: Offset(0, diam ? 0 : -10 * Curves.easeInOut.transform(_melayang.value)),
-                              child: anak,
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.all(22),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(32),
-                                boxShadow: const [
-                                  BoxShadow(color: Color(0x55000000), blurRadius: 28, offset: Offset(0, 14)),
-                                ],
-                              ),
-                              child: const Icon(Icons.qr_code_2, size: 84, color: merah),
-                            ),
-                          ),
-                          const SizedBox(height: 22),
-                          const Muncul(
-                            child: Text('PLITA',
-                                style: TextStyle(color: Colors.white, fontSize: 40, fontWeight: FontWeight.w900)),
-                          ),
-                          const Muncul(
-                            urutan: 1,
-                            child: Text('Pemantauan Siswa Terpadu\nSDN 3 Ciherang',
-                                textAlign: TextAlign.center, style: TextStyle(color: Colors.white70)),
-                          ),
-                        ],
-                      ),
+                      width: 100,
+                      height: 100,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
+                      child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Muncul(
-                      urutan: 3,
-                      child: Kartu(
-                        padding: const EdgeInsets.all(20),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
+                  const SizedBox(height: 18),
+                  const Text('Pemantauan Siswa Terpadu',
+                      style: TextStyle(color: merahTua, fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Muncul(
+            urutan: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
                             const Text('Masuk',
-                                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: tinta)),
+                                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: tinta)),
                             const Text('Masuk dengan akun yang diberikan sekolah.', style: TextStyle(color: redup)),
                             const SizedBox(height: 16),
                             TextField(controller: _username, decoration: _kolom('Username', Icons.person_outline)),
@@ -181,16 +163,25 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                                 ],
                               ),
                             ],
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Muncul(
+            urutan: 3,
+            child: Kartu(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Lupa password?', style: TextStyle(fontWeight: FontWeight.w700, color: tinta)),
+                  Text('Hubungi operator sekolah.', style: TextStyle(fontSize: 12, color: redup)),
                 ],
               ),
             ),
           ),
-        ),
+          const Text('SDN 3 Ciherang · PLITA',
+              textAlign: TextAlign.center, style: TextStyle(color: redup, fontSize: 12)),
+        ],
       ),
     );
   }
