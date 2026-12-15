@@ -11,20 +11,33 @@ class SiswaController extends Controller
 {
     private function saya(Request $request): Siswa
     {
-        return $request->user()->siswa()->with('kelas')->firstOrFail();
+        // id siswa selalu diambil dari token akun yang login, bukan dari parameter request
+        $siswa = $request->user()->siswa;
+        abort_unless($siswa, 403, 'Akun ini belum terhubung ke data siswa.');
+
+        return $siswa;
     }
 
     public function qr(Request $request)
     {
-        $s = $this->saya($request);
+        $s = $this->saya($request)->load('kelas');
 
-        return ['kode' => $s->kode_qr, 'nama' => $s->nama, 'kelas' => $s->kelas->nama_kelas];
+        return [
+            'kode' => $s->kode_qr,
+            'nama' => $s->nama,
+            'kelas' => $s->kelas?->nama_kelas ?? '-',
+        ];
     }
 
     public function riwayat(Request $request)
     {
-        $request->validate(['bulan' => 'nullable|date_format:Y-m']);
-        $awal = Carbon::parse(($request->query('bulan') ?: now()->format('Y-m')) . '-01');
+        $data = $request->validate(
+            ['bulan' => 'nullable|date_format:Y-m'],
+            ['bulan.date_format' => 'Format bulan harus YYYY-MM, misalnya 2026-12.'],
+        );
+
+        $bulan = $data['bulan'] ?? now()->format('Y-m');
+        $awal = Carbon::parse($bulan . '-01');
 
         return $this->saya($request)->kehadiran()
             ->whereBetween('tanggal', [$awal->toDateString(), $awal->copy()->endOfMonth()->toDateString()])
