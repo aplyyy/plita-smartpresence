@@ -12,6 +12,8 @@ class EditGuru extends EditRecord
 {
     protected static string $resource = GuruResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected function getHeaderActions(): array
     {
         return [
