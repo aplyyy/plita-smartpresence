@@ -14,29 +14,48 @@ const gradasiMerah = LinearGradient(
 const daftarStatus = ['hadir', 'sakit', 'izin', 'alpa'];
 
 Color warnaStatus(String? status) => switch (status) {
-      'hadir' => const Color(0xFF15803D),
-      'sakit' => const Color(0xFFB45309),
-      'izin' => const Color(0xFF1D4ED8),
-      'alpa' => merah,
-      _ => redup,
-    };
+  'hadir' => const Color(0xFF15803D),
+  'sakit' => const Color(0xFFB45309),
+  'izin' => const Color(0xFF1D4ED8),
+  'alpa' => merah,
+  _ => redup,
+};
 
 IconData ikonStatus(String? status) => switch (status) {
-      'hadir' => Icons.check_circle,
-      'sakit' => Icons.medical_services,
-      'izin' => Icons.mail,
-      'alpa' => Icons.cancel,
-      _ => Icons.schedule,
-    };
+  'hadir' => Icons.check_circle,
+  'sakit' => Icons.medical_services,
+  'izin' => Icons.mail,
+  'alpa' => Icons.cancel,
+  _ => Icons.schedule,
+};
 
-String judulStatus(String? status) =>
-    status == null ? 'Belum absen' : status[0].toUpperCase() + status.substring(1);
+String judulStatus(String? status) => status == null
+    ? 'Belum absen'
+    : status[0].toUpperCase() + status.substring(1);
 
 const namaBulan = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni',
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
 ];
-const namaHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+const namaHari = [
+  'Senin',
+  'Selasa',
+  'Rabu',
+  'Kamis',
+  'Jumat',
+  'Sabtu',
+  'Minggu',
+];
 
 String tanggalPanjang(DateTime t) =>
     '${namaHari[t.weekday - 1]}, ${t.day} ${namaBulan[t.month - 1]} ${t.year}';
@@ -61,7 +80,10 @@ class Muncul extends StatelessWidget {
       child: child,
       builder: (_, t, anak) => Opacity(
         opacity: t,
-        child: Transform.translate(offset: Offset(0, 24 * (1 - t)), child: anak),
+        child: Transform.translate(
+          offset: Offset(0, 24 * (1 - t)),
+          child: anak,
+        ),
       ),
     );
   }
@@ -69,7 +91,12 @@ class Muncul extends StatelessWidget {
 
 /// Angka yang berhitung naik.
 class AngkaNaik extends StatelessWidget {
-  const AngkaNaik(this.angka, {super.key, required this.style, this.akhiran = ''});
+  const AngkaNaik(
+    this.angka, {
+    super.key,
+    required this.style,
+    this.akhiran = '',
+  });
 
   final int angka;
   final TextStyle style;
@@ -77,11 +104,11 @@ class AngkaNaik extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-        tween: Tween(begin: 0, end: angka.toDouble()),
-        duration: const Duration(milliseconds: 800),
-        curve: Curves.easeOutCubic,
-        builder: (_, v, _) => Text('${v.round()}$akhiran', style: style),
-      );
+    tween: Tween(begin: 0, end: angka.toDouble()),
+    duration: const Duration(milliseconds: 800),
+    curve: Curves.easeOutCubic,
+    builder: (_, v, _) => Text('${v.round()}$akhiran', style: style),
+  );
 }
 
 /// Bilah atas merah dengan sudut bawah membulat, sesuai desain Figma.
@@ -95,36 +122,47 @@ class BilahPlita extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) => AppBar(
-        automaticallyImplyLeading: false,
-        toolbarHeight: 64,
-        backgroundColor: Colors.transparent,
-        foregroundColor: Colors.white,
-        title: Text(judul, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20)),
-        flexibleSpace: ClipRRect(
-          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
-          child: DecoratedBox(
-            decoration: const BoxDecoration(gradient: gradasiMerah),
-            child: Stack(
-              children: [
-                Positioned(
-                  right: -34,
-                  top: -52,
-                  child: Container(
-                    width: 150,
-                    height: 150,
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x14FFFFFF)),
-                  ),
+    automaticallyImplyLeading: false,
+    toolbarHeight: 64,
+    backgroundColor: Colors.transparent,
+    foregroundColor: Colors.white,
+    title: Text(
+      judul,
+      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+    ),
+    flexibleSpace: ClipRRect(
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+      child: DecoratedBox(
+        decoration: const BoxDecoration(gradient: gradasiMerah),
+        child: Stack(
+          children: [
+            Positioned(
+              right: -34,
+              top: -52,
+              child: Container(
+                width: 150,
+                height: 150,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Color(0x14FFFFFF),
                 ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Menu bawah putih melayang dengan penanda merah muda.
 class NavPlita extends StatelessWidget {
-  const NavPlita({super.key, required this.pilih, required this.saatPilih, required this.menu});
+  const NavPlita({
+    super.key,
+    required this.pilih,
+    required this.saatPilih,
+    required this.menu,
+  });
 
   final int pilih;
   final ValueChanged<int> saatPilih;
@@ -132,62 +170,90 @@ class NavPlita extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SafeArea(
-        child: Container(
-          margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(28),
-            boxShadow: const [BoxShadow(color: Color(0x1F590F0F), blurRadius: 20, offset: Offset(0, 6))],
+    child: Container(
+      margin: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1F590F0F),
+            blurRadius: 20,
+            offset: Offset(0, 6),
           ),
-          child: NavigationBarTheme(
-            data: NavigationBarThemeData(
-              labelTextStyle: WidgetStateProperty.resolveWith((s) => TextStyle(
-                    fontSize: 12,
-                    color: s.contains(WidgetState.selected) ? merah : redup,
-                    fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
-                  )),
-              iconTheme: WidgetStateProperty.resolveWith(
-                  (s) => IconThemeData(color: s.contains(WidgetState.selected) ? merah : redup)),
+        ],
+      ),
+      child: NavigationBarTheme(
+        data: NavigationBarThemeData(
+          labelTextStyle: WidgetStateProperty.resolveWith(
+            (s) => TextStyle(
+              fontSize: 12,
+              color: s.contains(WidgetState.selected) ? merah : redup,
+              fontWeight: s.contains(WidgetState.selected)
+                  ? FontWeight.w700
+                  : FontWeight.w500,
             ),
-            child: NavigationBar(
-              height: 64,
-              elevation: 0,
-              backgroundColor: Colors.white,
-              indicatorColor: merah.withValues(alpha: 0.12),
-              selectedIndex: pilih,
-              onDestinationSelected: saatPilih,
-              destinations: [
-                for (final (ikon, label) in menu) NavigationDestination(icon: Icon(ikon), label: label),
-              ],
+          ),
+          iconTheme: WidgetStateProperty.resolveWith(
+            (s) => IconThemeData(
+              color: s.contains(WidgetState.selected) ? merah : redup,
             ),
           ),
         ),
-      );
+        child: NavigationBar(
+          height: 64,
+          elevation: 0,
+          backgroundColor: Colors.white,
+          indicatorColor: merah.withValues(alpha: 0.12),
+          selectedIndex: pilih,
+          onDestinationSelected: saatPilih,
+          destinations: [
+            for (final (ikon, label) in menu)
+              NavigationDestination(icon: Icon(ikon), label: label),
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class Kartu extends StatelessWidget {
-  const Kartu({super.key, required this.child, this.padding = const EdgeInsets.all(14)});
+  const Kartu({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(14),
+  });
 
   final Widget child;
   final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: padding,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: const [BoxShadow(color: Color(0x14590F0F), blurRadius: 18, offset: Offset(0, 6))],
+    margin: const EdgeInsets.only(bottom: 10),
+    padding: padding,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: const [
+        BoxShadow(
+          color: Color(0x14590F0F),
+          blurRadius: 18,
+          offset: Offset(0, 6),
         ),
-        child: child,
-      );
+      ],
+    ),
+    child: child,
+  );
 }
 
 /// Kotak merah bergradasi dengan lingkaran hias.
 class KepalaMerah extends StatelessWidget {
-  const KepalaMerah({super.key, required this.child, this.padding = const EdgeInsets.all(20)});
+  const KepalaMerah({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(20),
+  });
 
   final Widget child;
   final EdgeInsets padding;
@@ -195,10 +261,13 @@ class KepalaMerah extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget lingkaran(double d) => Container(
-          width: d,
-          height: d,
-          decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0x14FFFFFF)),
-        );
+      width: d,
+      height: d,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: Color(0x14FFFFFF),
+      ),
+    );
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: DecoratedBox(
@@ -207,7 +276,10 @@ class KepalaMerah extends StatelessWidget {
           children: [
             Positioned(right: -40, top: -50, child: lingkaran(150)),
             Positioned(left: -30, bottom: -60, child: lingkaran(120)),
-            Padding(padding: padding, child: SizedBox(width: double.infinity, child: child)),
+            Padding(
+              padding: padding,
+              child: SizedBox(width: double.infinity, child: child),
+            ),
           ],
         ),
       ),
@@ -236,7 +308,14 @@ class Inisial extends StatelessWidget {
     return CircleAvatar(
       radius: ukuran / 2,
       backgroundColor: warna.withValues(alpha: 0.12),
-      child: Text(huruf, style: TextStyle(color: warna, fontWeight: FontWeight.bold, fontSize: ukuran * 0.36)),
+      child: Text(
+        huruf,
+        style: TextStyle(
+          color: warna,
+          fontWeight: FontWeight.bold,
+          fontSize: ukuran * 0.36,
+        ),
+      ),
     );
   }
 }
@@ -256,7 +335,14 @@ class LencanaStatus extends StatelessWidget {
         color: warna.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(99),
       ),
-      child: Text(judulStatus(status), style: TextStyle(color: warna, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(
+        judulStatus(status),
+        style: TextStyle(
+          color: warna,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
     );
   }
 }
@@ -279,16 +365,26 @@ class RingkasanStatus extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 decoration: BoxDecoration(
-                  color: Color.alphaBlend(warnaStatus(s).withValues(alpha: 0.12), Colors.white),
+                  color: Color.alphaBlend(
+                    warnaStatus(s).withValues(alpha: 0.12),
+                    Colors.white,
+                  ),
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: Column(
                   children: [
                     AngkaNaik(
                       status.where((x) => x == s).length,
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: warnaStatus(s)),
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: warnaStatus(s),
+                      ),
                     ),
-                    Text(judulStatus(s), style: TextStyle(fontSize: 11, color: warnaStatus(s))),
+                    Text(
+                      judulStatus(s),
+                      style: TextStyle(fontSize: 11, color: warnaStatus(s)),
+                    ),
                   ],
                 ),
               ),
@@ -302,29 +398,47 @@ class RingkasanStatus extends StatelessWidget {
 
 /// Pesan untuk daftar kosong atau gagal memuat.
 class Kosong extends StatelessWidget {
-  const Kosong(this.pesan, {super.key, this.ikon = Icons.inbox_outlined});
+  const Kosong(
+    this.pesan, {
+    super.key,
+    this.ikon = Icons.inbox_outlined,
+    this.saatUlang,
+  });
 
   final String pesan;
   final IconData ikon;
+  final VoidCallback? saatUlang;
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Muncul(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 44,
-                  backgroundColor: merah.withValues(alpha: 0.1),
-                  child: Icon(ikon, size: 42, color: merah),
-                ),
-                const SizedBox(height: 14),
-                Text(pesan, textAlign: TextAlign.center, style: const TextStyle(color: redup)),
-              ],
+    child: Muncul(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 44,
+              backgroundColor: merah.withValues(alpha: 0.1),
+              child: Icon(ikon, size: 42, color: merah),
             ),
-          ),
+            const SizedBox(height: 14),
+            Text(
+              pesan,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: redup),
+            ),
+            if (saatUlang != null) ...[
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: saatUlang,
+                icon: const Icon(Icons.refresh),
+                label: const Text('Coba lagi'),
+              ),
+            ],
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

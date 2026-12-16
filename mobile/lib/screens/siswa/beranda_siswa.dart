@@ -24,7 +24,11 @@ class _BerandaSiswaState extends State<BerandaSiswa> {
       bottomNavigationBar: NavPlita(
         pilih: _menu,
         saatPilih: (i) => setState(() => _menu = i),
-        menu: const [(Icons.qr_code, 'QR Saya'), (Icons.calendar_today_outlined, 'Riwayat'), (Icons.person_outline, 'Profil')],
+        menu: const [
+          (Icons.qr_code, 'QR Saya'),
+          (Icons.calendar_today_outlined, 'Riwayat'),
+          (Icons.person_outline, 'Profil'),
+        ],
       ),
     );
   }
