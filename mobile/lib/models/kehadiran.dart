@@ -10,5 +10,9 @@ class Kehadiran {
   final int? idSiswa;
   final String? nama, tanggal, status, jamDatang, jamPulang;
 
-  String get jam => 'Datang ${jamDatang ?? '-'}  ·  Pulang ${jamPulang ?? '-'}';
+  String get jam => 'Datang ${pendek(jamDatang)} · Pulang ${pendek(jamPulang)}';
+
+  /// "06:48:00" menjadi "06.48"; kosong menjadi tanda pisah.
+  static String pendek(String? j) =>
+      j == null || j.length < 5 ? '—' : j.substring(0, 5).replaceFirst(':', '.');
 }

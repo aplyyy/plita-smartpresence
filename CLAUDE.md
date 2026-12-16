@@ -18,7 +18,8 @@ Selalu jawab dalam bahasa Indonesia yang sederhana.
 
 2. Baca `docs/ACUAN.md` dan file tugas orang itu.
 3. Cek `git status`. Pindah ke branch miliknya, lalu ambil perubahan terbaru:
-   `git switch <branch>` kemudian `git pull origin main`.
+   `git switch <branch>` kemudian `git pull origin main`. Lalu di folder `web/` jalankan
+   `composer siapkan` (MySQL di Laragon harus menyala) supaya database dan tabel terbaru siap.
 4. Tampilkan tugas yang sudah dan belum selesai, lalu tawarkan tugas **pertama yang belum
    dicentang**. Kalau tugas itu menunggu pekerjaan orang lain yang belum ada, katakan, dan
    tawarkan tugas berikutnya yang bisa dikerjakan.

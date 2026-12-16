@@ -1,5 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/config.dart';
+import '../../core/ui.dart';
 import '../../main.dart';
 import '../../services/api.dart';
 
@@ -14,7 +17,15 @@ class _LoginScreenState extends State<LoginScreen> {
   final _username = TextEditingController();
   final _password = TextEditingController();
   bool _sibuk = false;
+  bool _lihat = false;
   String? _galat;
+
+  // Hanya untuk uji di laptop (mode debug). Akun contoh dari DatabaseSeeder.
+  Future<void> _masukCepat(String username) async {
+    _username.text = username;
+    _password.text = 'rahasia-lokal-123';
+    await _masuk();
+  }
 
   Future<void> _masuk() async {
     setState(() {
@@ -39,23 +50,129 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  InputDecoration _kolom(String label, IconData ikon, {Widget? akhir}) => InputDecoration(
+        labelText: label,
+        prefixIcon: Icon(ikon),
+        suffixIcon: akhir,
+        filled: true,
+        fillColor: Colors.white,
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+      );
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('PLITA')),
+      appBar: const BilahPlita('PLITA'),
       body: ListView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(16),
         children: [
-          TextField(controller: _username, decoration: const InputDecoration(labelText: 'Username')),
-          TextField(
-            controller: _password,
-            obscureText: true,
-            onSubmitted: (_) => _sibuk ? null : _masuk(),
-            decoration: const InputDecoration(labelText: 'Password'),
+          Muncul(
+            child: Container(
+              height: 220,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFFFDEDEC), Color(0xFFFBD9D7)]),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  LogoPlita(
+                    ukuran: 110,
+                    cadangan: Container(
+                      width: 100,
+                      height: 100,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
+                      child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  const Text('Pemantauan Siswa Terpadu',
+                      style: TextStyle(color: merahTua, fontWeight: FontWeight.w800)),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 16),
-          if (_galat != null) Text(_galat!, style: const TextStyle(color: Colors.red)),
-          FilledButton(onPressed: _sibuk ? null : _masuk, child: Text(_sibuk ? 'Memeriksa...' : 'Masuk')),
+          Muncul(
+            urutan: 2,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                            const Text('Masuk',
+                                style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: tinta)),
+                            const Text('Masuk dengan akun yang diberikan sekolah.', style: TextStyle(color: redup)),
+                            const SizedBox(height: 16),
+                            TextField(controller: _username, decoration: _kolom('Username', Icons.person_outline)),
+                            const SizedBox(height: 12),
+                            TextField(
+                              controller: _password,
+                              obscureText: !_lihat,
+                              onSubmitted: (_) => _sibuk ? null : _masuk(),
+                              decoration: _kolom(
+                                'Password',
+                                Icons.lock_outline,
+                                akhir: IconButton(
+                                  onPressed: () => setState(() => _lihat = !_lihat),
+                                  icon: Icon(_lihat ? Icons.visibility_off : Icons.visibility),
+                                ),
+                              ),
+                            ),
+                            AnimatedSize(
+                              duration: const Duration(milliseconds: 250),
+                              child: _galat == null
+                                  ? const SizedBox(width: double.infinity, height: 16)
+                                  : Padding(
+                                      padding: const EdgeInsets.symmetric(vertical: 12),
+                                      child: Text(_galat!, style: const TextStyle(color: merah)),
+                                    ),
+                            ),
+                            FilledButton(
+                              onPressed: _sibuk ? null : _masuk,
+                              style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+                              child: Text(_sibuk ? 'Memeriksa...' : 'Masuk'),
+                            ),
+                            if (kDebugMode) ...[
+                              const SizedBox(height: 16),
+                              const Text('Masuk cepat (mode uji)',
+                                  textAlign: TextAlign.center, style: TextStyle(color: redup, fontSize: 12)),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: _sibuk ? null : () => _masukCepat('guru1'),
+                                      child: const Text('Guru'),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: _sibuk ? null : () => _masukCepat('1001'),
+                                      child: const Text('Siswa'),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Muncul(
+            urutan: 3,
+            child: Kartu(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('Lupa password?', style: TextStyle(fontWeight: FontWeight.w700, color: tinta)),
+                  Text('Hubungi operator sekolah.', style: TextStyle(fontSize: 12, color: redup)),
+                ],
+              ),
+            ),
+          ),
+          const Text('SDN 3 Ciherang · PLITA',
+              textAlign: TextAlign.center, style: TextStyle(color: redup, fontSize: 12)),
         ],
       ),
     );

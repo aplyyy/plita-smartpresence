@@ -6,6 +6,11 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 Artisan::command('wa:ulang', function () {
+    // proses yang mati saat mengirim: dilepas dari "diproses" supaya ikut diulang
+    Notifikasi::where('status_kirim', 'diproses')
+        ->where('dibuat_pada', '<', now()->subMinutes(5))
+        ->update(['status_kirim' => 'gagal', 'galat' => 'Proses terhenti, diulang.']);
+
     Notifikasi::where('percobaan', '<', 3)
         ->where('dibuat_pada', '>=', today())
         ->where(fn ($q) => $q->where('status_kirim', 'gagal')
