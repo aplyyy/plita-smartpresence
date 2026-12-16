@@ -71,7 +71,7 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border.all(color: Colors.white, width: 3),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(20),
                 ),
                 child: AnimatedBuilder(
                   animation: _garis,
@@ -165,7 +165,7 @@ class _ScanScreenState extends State<ScanScreen> with SingleTickerProviderStateM
           const SizedBox(height: 12),
           Expanded(
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(20),
               child: ColoredBox(
                 color: const Color(0xFF1B1212),
                 child: Stack(

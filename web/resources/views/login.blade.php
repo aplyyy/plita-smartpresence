@@ -6,48 +6,50 @@
     <title>Masuk · PLITA</title>
     <style>
         @keyframes muncul { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
-        @keyframes melayang { 50% { transform: translateY(-12px) } }
         @keyframes pindai { 0%, 100% { top: 12% } 50% { top: 84% } }
-        @keyframes datang { 0%, 8% { opacity: 0; transform: translateX(40px) } 18%, 88% { opacity: 1; transform: none } 100% { opacity: 0 } }
+        @keyframes datang { from { opacity: 0; transform: translateX(24px) } }
         * { box-sizing: border-box; margin: 0 }
-        body { font-family: system-ui, "Segoe UI", sans-serif; min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; background: #f6f0eb; color: #1f1a1a }
+        body { font-family: system-ui, "Segoe UI", sans-serif; min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; background: #f0ede8; color: #1f1a1a }
         .merah { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, #e4262c, #6e0406); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; padding: 40px; text-align: center }
-        .merah::before, .merah::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); width: 380px; height: 380px; animation: melayang 7s ease-in-out infinite }
+        .merah::before, .merah::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); width: 380px; height: 380px }
         .merah::before { top: -140px; right: -100px }
-        .merah::after { bottom: -160px; left: -120px; animation-delay: -3s }
+        .merah::after { bottom: -160px; left: -120px }
         h1 { font-size: 4rem; font-weight: 900; letter-spacing: 1px }
-        .kartu { position: relative; background: #fff; color: #1f1a1a; border-radius: 24px; padding: 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); animation: melayang 4s ease-in-out infinite; z-index: 1 }
+        .kartu { position: relative; background: #fff; color: #1f1a1a; border-radius: 20px; padding: 20px; box-shadow: 0 30px 60px rgba(0,0,0,.35); z-index: 1 }
         .kartu svg { display: block }
-        .garis { position: absolute; left: 12px; right: 12px; height: 4px; border-radius: 2px; background: #ff4b50; box-shadow: 0 0 18px 4px #ff4b50; animation: pindai 2.4s ease-in-out infinite }
-        .pesan { background: #fff; color: #1f1a1a; border-radius: 18px; padding: 12px 20px; box-shadow: 0 16px 32px rgba(0,0,0,.3); animation: datang 5s ease-in-out infinite; z-index: 1; font-size: .95rem }
+        .garis { position: absolute; left: 12px; right: 12px; height: 4px; border-radius: 2px; background: #ff4b50; box-shadow: 0 0 18px 4px #ff4b50; animation: pindai 2.4s ease-in-out 2 }
+        .pesan { background: #fff; color: #1f1a1a; border-radius: 20px; padding: 12px 20px; box-shadow: 0 16px 32px rgba(0,0,0,.3); animation: datang .5s ease-out 1s backwards; z-index: 1; font-size: .95rem }
         .pesan b { color: #15803d }
         main { display: grid; place-items: center; padding: 32px }
-        form { width: min(420px, 100%); background: #fff; border-radius: 28px; padding: 36px; box-shadow: 0 24px 60px rgba(90,15,15,.14); animation: muncul .6s ease-out }
+        form { width: min(420px, 100%); background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 24px 60px rgba(90,15,15,.14); animation: muncul .6s ease-out }
         form h2 { font-size: 1.9rem }
-        form p { color: #7a6e6c; margin: 4px 0 20px }
+        form p { color: #6b5f5d; margin: 4px 0 20px }
         label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 14px }
-        input { width: 100%; margin-top: 6px; padding: 14px; font-size: 1rem; border: 2px solid #eadfdb; border-radius: 14px; transition: border-color .2s, box-shadow .2s }
+        input { width: 100%; margin-top: 6px; padding: 14px; font-size: 1rem; border: 2px solid #eadfdb; border-radius: 12px; transition: border-color .2s, box-shadow .2s }
         input:focus { outline: none; border-color: #bb080b; box-shadow: 0 0 0 4px rgba(187,8,11,.14) }
-        button { width: 100%; padding: 15px; margin-top: 8px; font-size: 1rem; font-weight: 700; color: #fff; border: 0; border-radius: 14px; cursor: pointer; background: linear-gradient(120deg, #e4262c, #8f070a); transition: transform .15s, box-shadow .15s }
-        .uji { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #d9d2c8; font-size: .8rem; color: #8a817a }
+        button { width: 100%; padding: 15px; margin-top: 8px; font-size: 1rem; font-weight: 700; color: #fff; border: 0; border-radius: 12px; cursor: pointer; background: #bb080b; transition: background-color .15s, transform .1s }
+        .uji { margin-top: 22px; padding-top: 16px; border-top: 1px dashed #d9d2c8; font-size: .8rem; color: #6b5f5d }
         .uji div { display: flex; gap: 8px; margin-top: 8px }
         .uji button { margin: 0; padding: 10px; font-size: .85rem; background: #fff; color: #bb080b; border: 1px solid #bb080b }
-        button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(187,8,11,.35) }
+        button:hover { background: #8f070a }
+        .uji button:hover { background: #fbf1ef }
+        button:active { transform: translateY(1px) }
+        button:focus-visible { outline: 3px solid rgba(187,8,11,.45); outline-offset: 2px }
         .galat { color: #bb080b; margin: 0 0 8px }
         @media (max-width: 820px) { body { grid-template-columns: 1fr } .kartu, .pesan { display: none } .merah { padding: 32px 20px } h1 { font-size: 2.8rem } main { padding: 20px } }
-        .merah { align-items: flex-start; text-align: left; margin: 20px 0 20px 20px; border-radius: 28px; padding: 48px 56px }
+        .merah { align-items: flex-start; text-align: left; margin: 20px 0 20px 20px; border-radius: 20px; padding: 48px 56px }
         .judul { position: relative; z-index: 1; display: grid; gap: 10px; max-width: 420px }
         .judul p { line-height: 1.5 } .judul small { opacity: .85 }
         .peraga { position: relative; z-index: 1; width: 420px; max-width: 100%; height: 310px }
         .tali { position: absolute; left: 48px; top: 0; width: 8px; height: 110px; background: #f4a6a8; transform: rotate(-30deg); transform-origin: bottom; border-radius: 4px }
         .tali.kanan { left: 100px; transform: rotate(30deg) }
-        .peraga .kartu { position: absolute; left: 0; top: 104px; width: 164px; padding: 0 0 12px; border-radius: 16px; text-align: center; overflow: hidden }
+        .peraga .kartu { position: absolute; left: 0; top: 104px; width: 164px; padding: 0 0 12px; border-radius: 12px; text-align: center; overflow: hidden }
         .peraga .kartu .atas { background: #bb080b; color: #fff; font-weight: 700; font-size: .8rem; padding: 9px }
-        .peraga .kartu svg { margin: 10px auto 8px } .peraga .kartu b, .peraga .kartu small { display: block } .peraga .kartu small { color: #7a6e6c; font-size: .75rem }
+        .peraga .kartu svg { margin: 10px auto 8px } .peraga .kartu b, .peraga .kartu small { display: block } .peraga .kartu small { color: #6b5f5d; font-size: .75rem }
         .peraga .pesan { position: absolute; left: 172px; top: 140px; display: flex; gap: 10px; align-items: center; font-size: .82rem; text-align: left; white-space: nowrap }
-        .peraga .pesan.dua { top: 208px; left: 160px; animation-delay: 1.2s }
+        .peraga .pesan.dua { top: 208px; left: 160px; animation-delay: 1.6s }
         .pesan i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #16a34a; color: #fff; font-style: normal }
-        .pesan.dua i { background: #bb080b } .pesan small { display: block; color: #7a6e6c }
+        .pesan.dua i { background: #bb080b } .pesan small { display: block; color: #6b5f5d }
         @media (max-width: 820px) { .peraga { display: none } .merah { margin: 0; border-radius: 0; padding: 32px 24px } }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }
     </style>

@@ -4,7 +4,7 @@ import 'config.dart';
 
 const merahTua = Color(0xFF7F0608);
 const tinta = Color(0xFF1F1A1A);
-const redup = Color(0xFF7A6E6C);
+const redup = Color(0xFF6B5F5D);
 const gradasiMerah = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
@@ -71,20 +71,13 @@ class Muncul extends StatelessWidget {
   Widget build(BuildContext context) {
     // ikut pengaturan HP bila pengguna mematikan animasi
     if (MediaQuery.of(context).disableAnimations) return child;
-    final tunda = (urutan > 8 ? 8 : urutan) * 70;
-    final lama = 380 + tunda;
+    // satu kali dan serentak; urutan sengaja diabaikan agar kartu tidak muncul bergiliran
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: lama),
-      curve: Interval(tunda / lama, 1, curve: Curves.easeOutCubic),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
       child: child,
-      builder: (_, t, anak) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 24 * (1 - t)),
-          child: anak,
-        ),
-      ),
+      builder: (_, t, anak) => Opacity(opacity: t, child: anak),
     );
   }
 }
@@ -103,12 +96,7 @@ class AngkaNaik extends StatelessWidget {
   final String akhiran;
 
   @override
-  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
-    tween: Tween(begin: 0, end: angka.toDouble()),
-    duration: const Duration(milliseconds: 800),
-    curve: Curves.easeOutCubic,
-    builder: (_, v, _) => Text('${v.round()}$akhiran', style: style),
-  );
+  Widget build(BuildContext context) => Text('$angka$akhiran', style: style);
 }
 
 /// Bilah atas merah dengan sudut bawah membulat, sesuai desain Figma.
@@ -131,7 +119,7 @@ class BilahPlita extends StatelessWidget implements PreferredSizeWidget {
       style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
     ),
     flexibleSpace: ClipRRect(
-      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(26)),
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
       child: DecoratedBox(
         decoration: const BoxDecoration(gradient: gradasiMerah),
         child: Stack(
@@ -175,7 +163,7 @@ class NavPlita extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(
             color: Color(0x1F590F0F),
@@ -269,7 +257,7 @@ class KepalaMerah extends StatelessWidget {
       ),
     );
     return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(20),
       child: DecoratedBox(
         decoration: const BoxDecoration(gradient: gradasiMerah),
         child: Stack(
@@ -369,7 +357,7 @@ class RingkasanStatus extends StatelessWidget {
                     warnaStatus(s).withValues(alpha: 0.12),
                     Colors.white,
                   ),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   children: [

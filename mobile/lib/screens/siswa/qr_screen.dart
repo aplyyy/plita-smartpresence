@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../core/config.dart';
 import '../../core/ui.dart';
 import '../../models/kehadiran.dart';
 import '../../services/api.dart';
@@ -13,8 +12,7 @@ class QrScreen extends StatefulWidget {
   State<QrScreen> createState() => _QrScreenState();
 }
 
-class _QrScreenState extends State<QrScreen>
-    with SingleTickerProviderStateMixin {
+class _QrScreenState extends State<QrScreen> {
   late Future<dynamic> _data = Api.ambil('/siswa/qr');
   late Future<Kehadiran?> _hariIni = _muatHariIni();
 
@@ -27,11 +25,6 @@ class _QrScreenState extends State<QrScreen>
     await baru.catchError((_) => null);
   }
 
-  late final _denyut = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1600),
-  )..repeat(reverse: true);
-
   Future<Kehadiran?> _muatHariIni() async {
     final kini = DateTime.now();
     final bulan = '${kini.year}-${kini.month.toString().padLeft(2, '0')}';
@@ -40,12 +33,6 @@ class _QrScreenState extends State<QrScreen>
       for (final j in await Api.ambil('/siswa/riwayat?bulan=$bulan') as List)
         Kehadiran.dariJson(j as Map<String, dynamic>),
     ].where((k) => k.tanggal?.startsWith(tanggal) ?? false).firstOrNull;
-  }
-
-  @override
-  void dispose() {
-    _denyut.dispose();
-    super.dispose();
   }
 
   Widget _statusHariIni() => FutureBuilder(
@@ -91,7 +78,6 @@ class _QrScreenState extends State<QrScreen>
           return Kosong('${s.error}', ikon: Icons.wifi_off, saatUlang: _ulang);
         }
         final d = s.data as Map<String, dynamic>;
-        final diam = MediaQuery.of(context).disableAnimations;
         return RefreshIndicator(
           onRefresh: _ulang,
           child: ListView(
@@ -116,32 +102,23 @@ class _QrScreenState extends State<QrScreen>
                       style: TextStyle(color: redup),
                     ),
                     const SizedBox(height: 16),
-                    AnimatedBuilder(
-                      animation: _denyut,
-                      builder: (_, anak) {
-                        final t = diam
-                            ? 0.0
-                            : Curves.easeInOut.transform(_denyut.value);
-                        return Container(
-                          padding: const EdgeInsets.all(16),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(28),
-                            border: Border.all(
-                              color: const Color(0xFFF3CDCD),
-                              width: 3,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: merah.withValues(alpha: 0.08 + 0.14 * t),
-                                blurRadius: 16 + 16 * t,
-                                offset: const Offset(0, 8),
-                              ),
-                            ],
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: const Color(0xFFF3CDCD),
+                          width: 3,
+                        ),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x14590F0F),
+                            blurRadius: 18,
+                            offset: Offset(0, 6),
                           ),
-                          child: anak,
-                        );
-                      },
+                        ],
+                      ),
                       child: QrImageView(
                         data: d['kode'] as String,
                         size: 240,

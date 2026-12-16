@@ -13,11 +13,9 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> {
   final _username = TextEditingController();
   final _password = TextEditingController();
-  late final _melayang = AnimationController(vsync: this, duration: const Duration(seconds: 2))
-    ..repeat(reverse: true);
   bool _sibuk = false;
   bool _lihat = false;
   String? _galat;
@@ -47,7 +45,6 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
 
   @override
   void dispose() {
-    _melayang.dispose();
     _username.dispose();
     _password.dispose();
     super.dispose();
@@ -59,12 +56,11 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         suffixIcon: akhir,
         filled: true,
         fillColor: Colors.white,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
       );
 
   @override
   Widget build(BuildContext context) {
-    final diam = MediaQuery.of(context).disableAnimations;
     return Scaffold(
       appBar: const BilahPlita('PLITA'),
       body: ListView(
@@ -76,23 +72,16 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               clipBehavior: Clip.antiAlias,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(colors: [Color(0xFFFDEDEC), Color(0xFFFBD9D7)]),
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  AnimatedBuilder(
-                    animation: _melayang,
-                    builder: (_, anak) => Transform.translate(
-                      offset: Offset(0, diam ? 0 : -8 * Curves.easeInOut.transform(_melayang.value)),
-                      child: anak,
-                    ),
-                    child: Container(
-                      width: 100,
-                      height: 100,
-                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
-                      child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
-                    ),
+                  Container(
+                    width: 100,
+                    height: 100,
+                    decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
+                    child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
                   ),
                   const SizedBox(height: 18),
                   const Text('Pemantauan Siswa Terpadu',

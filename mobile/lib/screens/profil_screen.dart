@@ -136,7 +136,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   side: const BorderSide(color: merah),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                 ),
                 child: const Text('Keluar'),

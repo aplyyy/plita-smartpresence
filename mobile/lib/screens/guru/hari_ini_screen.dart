@@ -339,7 +339,7 @@ class _KartuRingkasan extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   decoration: BoxDecoration(
                     color: Color.alphaBlend(d.$3.withValues(alpha: 0.12), Colors.white),
-                    borderRadius: BorderRadius.circular(18),
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Column(
                     children: [
