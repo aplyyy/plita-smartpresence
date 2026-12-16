@@ -6,6 +6,13 @@ import '../../services/api.dart';
 
 enum _FilterStatus { semua, belumAbsen, hadir, sakitIzinAlpa }
 
+const _warnaGaris = Color(0xFFE0DBD3);
+
+String _formatJam(String? jam) {
+  if (jam == null || jam.isEmpty) return '-';
+  return jam.length >= 5 ? jam.substring(0, 5) : jam;
+}
+
 class HariIniScreen extends StatefulWidget {
   const HariIniScreen({super.key});
 
@@ -57,7 +64,7 @@ class _HariIniScreenState extends State<HariIniScreen> {
         _galat = e.pesan;
         _memuat = false;
       });
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
       setState(() {
         _galat = 'Gagal memuat data kehadiran.';
@@ -84,6 +91,14 @@ class _HariIniScreenState extends State<HariIniScreen> {
     }).toList();
   }
 
+  void _resetFilter() {
+    _cari.clear();
+    setState(() {
+      _kataKunci = '';
+      _filter = _FilterStatus.semua;
+    });
+  }
+
   Future<void> _bukaUbahStatus(Kehadiran k) async {
     final idSiswa = k.idSiswa;
     if (idSiswa == null) return;
@@ -93,14 +108,17 @@ class _HariIniScreenState extends State<HariIniScreen> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       builder: (_) => _SheetUbahStatus(kehadiran: k, idSiswa: idSiswa),
     );
 
     if (berhasil == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Status ${k.nama ?? 'siswa'} berhasil diperbarui.')),
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Text('Status ${k.nama ?? 'siswa'} berhasil diperbarui.'),
+        ),
       );
       await _muat(tampilkanLoading: false);
     }
@@ -109,7 +127,19 @@ class _HariIniScreenState extends State<HariIniScreen> {
   @override
   Widget build(BuildContext context) {
     if (_memuat) {
-      return const Center(child: CircularProgressIndicator(color: merah));
+      return const Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: merah),
+            SizedBox(height: 12),
+            Text(
+              'Memuat kehadiran hari ini...',
+              style: TextStyle(fontSize: 13.5, color: Colors.black54),
+            ),
+          ],
+        ),
+      );
     }
 
     if (_galat != null && _daftar.isEmpty) {
@@ -121,17 +151,23 @@ class _HariIniScreenState extends State<HariIniScreen> {
           padding: const EdgeInsets.all(24),
           children: [
             const SizedBox(height: 80),
-            Icon(Icons.cloud_off_outlined, size: 48, color: Colors.grey.shade500),
-            const SizedBox(height: 12),
+            Icon(Icons.cloud_off_outlined, size: 52, color: Colors.grey.shade500),
+            const SizedBox(height: 14),
             Text(
               _galat!,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15),
+              style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 18),
             Center(
               child: FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: merah),
+                style: FilledButton.styleFrom(
+                  backgroundColor: merah,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 12,
+                  ),
+                ),
                 onPressed: _muat,
                 icon: const Icon(Icons.refresh),
                 label: const Text('Coba Lagi'),
@@ -152,17 +188,27 @@ class _HariIniScreenState extends State<HariIniScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
-          _KartuRingkasan(hitung: hitung),
-          const SizedBox(height: 12),
+          if (_galat != null) ...[
+            _BannerGalat(
+              pesan: _galat!,
+              onMuatUlang: () => _muat(tampilkanLoading: false),
+            ),
+            const SizedBox(height: 12),
+          ],
+          _KartuRingkasan(hitung: hitung, totalSiswa: _daftar.length),
+          const SizedBox(height: 14),
           TextField(
             controller: _cari,
+            textInputAction: TextInputAction.search,
             onChanged: (v) => setState(() => _kataKunci = v),
             decoration: InputDecoration(
               hintText: 'Cari nama siswa...',
-              prefixIcon: const Icon(Icons.search),
+              hintStyle: const TextStyle(color: Colors.black45),
+              prefixIcon: const Icon(Icons.search, color: Colors.black54),
               suffixIcon: _kataKunci.isEmpty
                   ? null
                   : IconButton(
+                      tooltip: 'Hapus pencarian',
                       onPressed: () {
                         _cari.clear();
                         setState(() => _kataKunci = '');
@@ -173,20 +219,20 @@ class _HariIniScreenState extends State<HariIniScreen> {
               fillColor: Colors.white,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE0DBD3)),
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: _warnaGaris),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: Color(0xFFE0DBD3)),
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: _warnaGaris),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
                 borderSide: const BorderSide(color: merah, width: 1.5),
               ),
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -210,10 +256,11 @@ class _HariIniScreenState extends State<HariIniScreen> {
                             : const Color(0xFFDAD4CB),
                       ),
                       labelStyle: TextStyle(
+                        fontSize: 13,
                         color: _filter == item.$1 ? merah : Colors.black87,
                         fontWeight: _filter == item.$1
                             ? FontWeight.w600
-                            : FontWeight.normal,
+                            : FontWeight.w500,
                       ),
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _filter = item.$1),
@@ -222,32 +269,117 @@ class _HariIniScreenState extends State<HariIniScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 14),
           if (_daftar.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(
-                child: Text(
-                  'Belum ada siswa di kelas Anda.',
-                  style: TextStyle(color: Colors.black54),
-                ),
-              ),
+            _KeadaanKosong(
+              ikon: Icons.people_outline_rounded,
+              judul: 'Belum ada siswa di kelas Anda',
+              subjudul: 'Tarik layar ke bawah untuk memuat ulang daftar siswa.',
             )
           else if (tampil.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(
-                child: Text(
-                  'Tidak ada siswa yang sesuai filter.',
-                  style: TextStyle(color: Colors.black54),
-                ),
+            _KeadaanKosong(
+              ikon: Icons.search_off_rounded,
+              judul: 'Tidak ada siswa yang sesuai filter',
+              subjudul: 'Ubah kata kunci pencarian atau pilih filter lain.',
+              aksi: TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: merah),
+                onPressed: _resetFilter,
+                icon: const Icon(Icons.filter_alt_off_outlined, size: 18),
+                label: const Text('Reset Filter'),
               ),
             )
           else
             for (final k in tampil) ...[
               _KartuSiswa(kehadiran: k, onTap: () => _bukaUbahStatus(k)),
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
             ],
+        ],
+      ),
+    );
+  }
+}
+
+class _BannerGalat extends StatelessWidget {
+  const _BannerGalat({required this.pesan, required this.onMuatUlang});
+
+  final String pesan;
+  final VoidCallback onMuatUlang;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: merah.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: merah.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.error_outline, color: merah, size: 20),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              pesan,
+              style: const TextStyle(fontSize: 13, color: Colors.black87),
+            ),
+          ),
+          TextButton(
+            style: TextButton.styleFrom(
+              foregroundColor: merah,
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              minimumSize: const Size(0, 32),
+            ),
+            onPressed: onMuatUlang,
+            child: const Text('Muat Ulang'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _KeadaanKosong extends StatelessWidget {
+  const _KeadaanKosong({
+    required this.ikon,
+    required this.judul,
+    required this.subjudul,
+    this.aksi,
+  });
+
+  final IconData ikon;
+  final String judul;
+  final String subjudul;
+  final Widget? aksi;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _warnaGaris),
+      ),
+      child: Column(
+        children: [
+          Icon(ikon, size: 42, color: Colors.grey.shade500),
+          const SizedBox(height: 10),
+          Text(
+            judul,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            subjudul,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 13, color: Colors.black54),
+          ),
+          if (aksi != null) ...[
+            const SizedBox(height: 10),
+            aksi!,
+          ],
         ],
       ),
     );
@@ -301,9 +433,10 @@ _RingkasanData _hitungRingkasan(List<Kehadiran> daftar) {
 }
 
 class _KartuRingkasan extends StatelessWidget {
-  const _KartuRingkasan({required this.hitung});
+  const _KartuRingkasan({required this.hitung, required this.totalSiswa});
 
   final _RingkasanData hitung;
+  final int totalSiswa;
 
   @override
   Widget build(BuildContext context) {
@@ -316,37 +449,71 @@ class _KartuRingkasan extends StatelessWidget {
     ];
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE0DBD3)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _warnaGaris),
       ),
-      child: Row(
+      child: Column(
         children: [
-          for (final d in item)
-            Expanded(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${d.$2}',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: d.$3,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    d.$1,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 12, color: Colors.black54),
-                  ),
-                ],
+          Row(
+            children: [
+              const Text(
+                'Ringkasan Kehadiran',
+                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
               ),
-            ),
+              const Spacer(),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: krem,
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '$totalSiswa siswa',
+                  style: const TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black54,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Divider(height: 1, color: Color(0xFFEEE9E2)),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final d in item)
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${d.$2}',
+                        style: TextStyle(
+                          fontSize: 19,
+                          fontWeight: FontWeight.bold,
+                          color: d.$3,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        d.$1,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: Colors.black54,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     );
@@ -362,6 +529,9 @@ class _KartuSiswa extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gaya = _gayaStatus(kehadiran.status);
+    final nama = (kehadiran.nama ?? '-').trim();
+    final inisial = nama.isNotEmpty && nama != '-' ? nama[0].toUpperCase() : '?';
+
     return Material(
       color: Colors.white,
       borderRadius: BorderRadius.circular(14),
@@ -372,33 +542,47 @@ class _KartuSiswa extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE0DBD3)),
+            border: Border.all(color: _warnaGaris),
           ),
           child: Row(
             children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: gaya.latar,
+                child: Text(
+                  inisial,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    color: gaya.teks,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      kehadiran.nama ?? '-',
+                      nama,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 5),
                     Wrap(
                       spacing: 12,
                       runSpacing: 4,
                       children: [
                         _JamInfo(
                           ikon: Icons.login_rounded,
-                          label: 'Datang ${kehadiran.jamDatang ?? '-'}',
+                          label: 'Datang ${_formatJam(kehadiran.jamDatang)}',
                         ),
                         _JamInfo(
                           ikon: Icons.logout_rounded,
-                          label: 'Pulang ${kehadiran.jamPulang ?? '-'}',
+                          label: 'Pulang ${_formatJam(kehadiran.jamPulang)}',
                         ),
                       ],
                     ),
@@ -407,7 +591,10 @@ class _KartuSiswa extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   color: gaya.latar,
                   borderRadius: BorderRadius.circular(999),
@@ -506,9 +693,16 @@ class _SheetUbahStatus extends StatefulWidget {
 }
 
 class _SheetUbahStatusState extends State<_SheetUbahStatus> {
-  static const _pilihan = ['hadir', 'sakit', 'izin', 'alpa'];
+  static const _pilihan = [
+    ('hadir', 'Hadir', Icons.check_circle_outline),
+    ('sakit', 'Sakit', Icons.medical_services_outlined),
+    ('izin', 'Izin', Icons.event_note_outlined),
+    ('alpa', 'Alpa', Icons.cancel_outlined),
+  ];
 
-  late String _status = _pilihan.contains(widget.kehadiran.status?.toLowerCase())
+  late String _status = _pilihan.any(
+    (p) => p.$1 == widget.kehadiran.status?.toLowerCase(),
+  )
       ? widget.kehadiran.status!.toLowerCase()
       : 'hadir';
   final _keterangan = TextEditingController();
@@ -527,6 +721,8 @@ class _SheetUbahStatusState extends State<_SheetUbahStatus> {
       _galat = null;
     });
     try {
+      // Catatan: pengiriman field keterangan menunggu Apliy menambahkan
+      // parameter opsional keterangan pada Api.ubahStatus di api.dart.
       await Api.ubahStatus(widget.idSiswa, _status);
       if (!mounted) return;
       Navigator.pop(context, true);
@@ -547,107 +743,158 @@ class _SheetUbahStatusState extends State<_SheetUbahStatus> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        20,
-        16,
-        20,
-        20 + MediaQuery.of(context).viewInsets.bottom,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Container(
-              width: 36,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade300,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            widget.kehadiran.nama ?? 'Ubah Status Siswa',
-            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            widget.kehadiran.jam,
-            style: const TextStyle(fontSize: 13, color: Colors.black54),
-          ),
-          const SizedBox(height: 16),
-          const Text(
-            'Pilih Status',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final st in _pilihan)
-                ChoiceChip(
-                  label: Text(st[0].toUpperCase() + st.substring(1)),
-                  selected: _status == st,
-                  selectedColor: merah.withValues(alpha: 0.14),
-                  backgroundColor: krem,
-                  side: BorderSide(
-                    color: _status == st ? merah : const Color(0xFFDAD4CB),
-                  ),
-                  labelStyle: TextStyle(
-                    color: _status == st ? merah : Colors.black87,
-                    fontWeight:
-                        _status == st ? FontWeight.w600 : FontWeight.normal,
-                  ),
-                  showCheckmark: false,
-                  onSelected: _menyimpan
-                      ? null
-                      : (_) => setState(() => _status = st),
+    final datang = _formatJam(widget.kehadiran.jamDatang);
+    final pulang = _formatJam(widget.kehadiran.jamPulang);
+
+    return PopScope(
+      canPop: !_menyimpan,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          20,
+          14,
+          20,
+          20 + MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(2),
                 ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          TextField(
-            controller: _keterangan,
-            enabled: !_menyimpan,
-            maxLength: 255,
-            decoration: InputDecoration(
-              labelText: 'Keterangan (opsional)',
-              hintText: 'Contoh: Surat dokter / izin keluarga',
-              filled: true,
-              fillColor: krem.withValues(alpha: 0.5),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: merah, width: 1.5),
               ),
             ),
-          ),
-          if (_galat != null) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
             Text(
-              _galat!,
-              style: const TextStyle(color: merah, fontSize: 13),
+              widget.kehadiran.nama ?? 'Ubah Status Siswa',
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Datang $datang  ·  Pulang $pulang',
+              style: const TextStyle(fontSize: 13, color: Colors.black54),
+            ),
+            const SizedBox(height: 18),
+            const Text(
+              'Pilih Status Kehadiran',
+              style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final (kode, label, ikon) in _pilihan)
+                  ChoiceChip(
+                    avatar: Icon(
+                      ikon,
+                      size: 18,
+                      color: _status == kode ? merah : Colors.black54,
+                    ),
+                    label: Text(label),
+                    selected: _status == kode,
+                    selectedColor: merah.withValues(alpha: 0.14),
+                    backgroundColor: krem,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 8,
+                    ),
+                    side: BorderSide(
+                      color: _status == kode ? merah : const Color(0xFFDAD4CB),
+                    ),
+                    labelStyle: TextStyle(
+                      color: _status == kode ? merah : Colors.black87,
+                      fontWeight:
+                          _status == kode ? FontWeight.w600 : FontWeight.w500,
+                    ),
+                    showCheckmark: false,
+                    onSelected: _menyimpan
+                        ? null
+                        : (_) => setState(() => _status = kode),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _keterangan,
+              enabled: !_menyimpan,
+              maxLength: 255,
+              maxLines: 2,
+              minLines: 1,
+              decoration: InputDecoration(
+                labelText: 'Keterangan (opsional)',
+                hintText: 'Contoh: Surat dokter / izin keluarga',
+                filled: true,
+                fillColor: krem.withValues(alpha: 0.55),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: _warnaGaris),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: _warnaGaris),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: merah, width: 1.5),
+                ),
+              ),
+            ),
+            if (_galat != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
+                decoration: BoxDecoration(
+                  color: merah.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Text(
+                  _galat!,
+                  style: const TextStyle(color: merah, fontSize: 13),
+                ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: merah,
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              onPressed: _menyimpan ? null : _simpan,
+              child: _menyimpan
+                  ? const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        Text('Menyimpan...'),
+                      ],
+                    )
+                  : const Text(
+                      'Simpan Status',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
             ),
           ],
-          const SizedBox(height: 12),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: merah,
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
-            onPressed: _menyimpan ? null : _simpan,
-            child: Text(_menyimpan ? 'Menyimpan...' : 'Simpan Status'),
-          ),
-        ],
+        ),
       ),
     );
   }
