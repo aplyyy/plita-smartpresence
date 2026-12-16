@@ -17,6 +17,7 @@
     .fi-sidebar-footer { position: relative; z-index: 1 }
     .plita-merek { display: flex; align-items: center; gap: 10px; color: #fff; line-height: 1.15 }
     .plita-merek i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: #fff; color: #bb080b; font-style: normal; font-weight: 800; font-size: 13px }
+    .plita-merek .plita-logo { width: 34px; height: 34px; border-radius: 12px; background: #fff; padding: 3px; object-fit: contain }
     .plita-merek b { display: block; font-size: 15px }
     .plita-merek small { display: block; font-size: 11px; opacity: .85; font-weight: 500 }
     @media (max-width: 1023px) { .fi-topbar .plita-merek { color: #bb080b } .fi-topbar .plita-merek i { background: #bb080b; color: #fff } }

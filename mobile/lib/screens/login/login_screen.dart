@@ -77,11 +77,14 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: 100,
-                    height: 100,
-                    decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
-                    child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
+                  LogoPlita(
+                    ukuran: 110,
+                    cadangan: Container(
+                      width: 100,
+                      height: 100,
+                      decoration: const BoxDecoration(shape: BoxShape.circle, gradient: gradasiMerah),
+                      child: const Icon(Icons.qr_code_2, size: 56, color: Colors.white),
+                    ),
                   ),
                   const SizedBox(height: 18),
                   const Text('Pemantauan Siswa Terpadu',

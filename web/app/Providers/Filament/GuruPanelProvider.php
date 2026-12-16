@@ -31,6 +31,7 @@ class GuruPanelProvider extends PanelProvider
             ->brandName('PLITA')
             ->brandLogo(fn () => view('filament.merek'))
             ->brandLogoHeight('2.25rem')
+            ->favicon(file_exists(public_path('logo.png')) ? asset('logo.png') : asset('favicon.ico'))
             ->topbar(false)
             ->colors([
                 'primary' => [

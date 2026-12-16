@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Masuk · PLITA</title>
+    <link rel="icon" href="{{ file_exists(public_path('logo.png')) ? asset('logo.png') : asset('favicon.ico') }}">
     <style>
         @keyframes muncul { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: none } }
         @keyframes pindai { 0%, 100% { top: 12% } 50% { top: 84% } }
@@ -40,6 +41,7 @@
         .merah { align-items: flex-start; text-align: left; margin: 20px 0 20px 20px; border-radius: 20px; padding: 48px 56px }
         .judul { position: relative; z-index: 1; display: grid; gap: 10px; max-width: 420px }
         .judul p { line-height: 1.5 } .judul small { opacity: .85 }
+        .judul img { width: 72px; height: 72px; border-radius: 20px; background: #fff; padding: 8px; object-fit: contain }
         .peraga { position: relative; z-index: 1; width: 420px; max-width: 100%; height: 310px }
         .tali { position: absolute; left: 48px; top: 0; width: 8px; height: 110px; background: #f4a6a8; transform: rotate(-30deg); transform-origin: bottom; border-radius: 4px }
         .tali.kanan { left: 100px; transform: rotate(30deg) }
@@ -57,6 +59,10 @@
 <body>
     <section class="merah">
         <div class="judul">
+            {{-- Logo dari Kania: web/public/logo.png. Selama belum ada, cukup tulisan PLITA. --}}
+            @if (file_exists(public_path('logo.png')))
+                <img src="{{ asset('logo.png') }}" alt="Logo PLITA">
+            @endif
             <h1>PLITA</h1>
             <b>Pemantauan Siswa Terpadu</b>
             <p>Kartu QR siswa dipindai guru, orang tua langsung tahu lewat WhatsApp.</p>

@@ -100,6 +100,43 @@ class AngkaNaik extends StatelessWidget {
 }
 
 /// Bilah atas merah dengan sudut bawah membulat, sesuai desain Figma.
+/// Logo dari assets/logo.png; selama berkasnya belum ada, yang tampil [cadangan].
+class LogoPlita extends StatelessWidget {
+  const LogoPlita({
+    super.key,
+    required this.ukuran,
+    this.cadangan = const SizedBox.shrink(),
+    this.jarakKanan = 0,
+    this.alasPutih = false,
+  });
+
+  final double ukuran;
+  final Widget cadangan;
+  final double jarakKanan;
+  final bool alasPutih;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/logo.png',
+    width: ukuran,
+    height: ukuran,
+    fit: BoxFit.contain,
+    // jarak hanya dipasang bila logo benar-benar ada
+    frameBuilder: (_, gambar, _, _) => Padding(
+      padding: EdgeInsets.only(right: jarakKanan),
+      // alas putih supaya logo merah tetap terlihat di atas latar merah
+      child: alasPutih
+          ? Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              child: gambar,
+            )
+          : gambar,
+    ),
+    errorBuilder: (_, _, _) => cadangan,
+  );
+}
+
 class BilahPlita extends StatelessWidget implements PreferredSizeWidget {
   const BilahPlita(this.judul, {super.key});
 
@@ -114,9 +151,14 @@ class BilahPlita extends StatelessWidget implements PreferredSizeWidget {
     toolbarHeight: 64,
     backgroundColor: Colors.transparent,
     foregroundColor: Colors.white,
-    title: Text(
-      judul,
-      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+    title: Row(
+      children: [
+        const LogoPlita(ukuran: 28, jarakKanan: 10, alasPutih: true),
+        Text(
+          judul,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
+        ),
+      ],
     ),
     flexibleSpace: ClipRRect(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(20)),
