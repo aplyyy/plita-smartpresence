@@ -13,6 +13,12 @@ class DatabaseSeeder extends Seeder
             return;   // data palsu tidak boleh masuk server asli
         }
 
+        if (Akun::where('username', 'operator')->exists()) {
+            $this->command?->info('Data contoh sudah ada, tidak diisi ulang.');
+
+            return;
+        }
+
         $faker = fake('id_ID');
         $sandi = 'rahasia-lokal-123';   // hanya untuk laptop
         $nis = 1000;
