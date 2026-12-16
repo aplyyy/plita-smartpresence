@@ -1,9 +1,14 @@
 <x-filament-panels::page>
-    <label>Tanggal <input type="date" wire:model.live="tanggal"></label>
+    <div class="plita-saring">
+        <label>Tanggal
+            <input type="date" wire:model.live="tanggal">
+        </label>
+        <span class="plita-pengguna" style="margin:0">{{ $this->tanggalTampil() }}</span>
+    </div>
 
-    <div style="display:flex; gap:12px; flex-wrap:wrap">
+    <div class="plita-deret">
         @foreach ($this->ringkasan() as $nama => $jumlah)
-            <x-filament::section>{{ $nama }}: <strong>{{ $jumlah }}</strong></x-filament::section>
+            <div class="plita-angka"><span>{{ $nama }}</span><strong>{{ $jumlah }}</strong></div>
         @endforeach
     </div>
 

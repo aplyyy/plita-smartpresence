@@ -8,4 +8,6 @@ use Filament\Resources\Pages\EditRecord;
 class EditAkun extends EditRecord
 {
     protected static string $resource = AkunResource::class;
+
+    protected string $view = 'filament.halaman-resource';
 }

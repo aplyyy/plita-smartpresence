@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Widgets\PerKelas;
+use App\Filament\Widgets\RingkasanHariIni;
 use App\Http\Middleware\PanelAuthenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -9,7 +11,8 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Widgets\AccountWidget;
+use Filament\Support\Enums\Width;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -23,8 +26,13 @@ class GuruPanelProvider extends PanelProvider
     {
         return $panel
             ->id('guru')
+            ->darkMode(false)   // tampilan hanya dirancang untuk tema terang
             ->path('guru')
             ->brandName('PLITA')
+            ->brandLogo(fn () => view('filament.merek'))
+            ->brandLogoHeight('2.25rem')
+            ->favicon(file_exists(public_path('logo.png')) ? asset('logo.png') : asset('favicon.ico'))
+            ->topbar(false)
             ->colors([
                 'primary' => [
                     50 => '#fef2f2', 100 => '#fee2e2', 200 => '#fdc9ca', 300 => '#f99fa1',
@@ -37,10 +45,13 @@ class GuruPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
-            ->discoverWidgets(in: app_path('Filament/Guru/Widgets'), for: 'App\Filament\Guru\Widgets')
             ->widgets([
-                AccountWidget::class,
+                RingkasanHariIni::class,
+                PerKelas::class,
             ])
+            ->maxContentWidth(Width::Full)
+            ->renderHook(PanelsRenderHook::PAGE_START, fn () => view('filament.pengguna'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => view('filament.gaya'))
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,

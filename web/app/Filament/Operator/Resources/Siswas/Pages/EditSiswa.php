@@ -12,6 +12,8 @@ class EditSiswa extends EditRecord
 {
     protected static string $resource = SiswaResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
     protected function getHeaderActions(): array
     {
         return [

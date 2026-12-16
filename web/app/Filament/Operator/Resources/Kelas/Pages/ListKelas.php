@@ -10,10 +10,14 @@ class ListKelas extends ListRecords
 {
     protected static string $resource = KelasResource::class;
 
+    protected string $view = 'filament.halaman-resource';
+
+    protected ?string $subheading = 'Daftar kelas, guru wali kelas, dan jumlah siswa terdaftar.';
+
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()->label('Tambah Kelas'),
         ];
     }
 }

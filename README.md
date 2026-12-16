@@ -129,42 +129,34 @@ git switch kania
 
 ### 2. Jalankan server
 
-Nyalakan Laragon, buat database kosong bernama `plita`, lalu:
+Buka Laragon dan klik **Start All** supaya MySQL menyala. Database `plita` tidak perlu dibuat sendiri.
 
 ```powershell
 cd web
 ```
 
 ```powershell
-composer install
+composer siapkan
 ```
 
-```powershell
-copy .env.example .env
-```
-
-```powershell
-php artisan key:generate
-```
-
-```powershell
-php artisan migrate --seed
-```
-
-```powershell
-npm install
-```
-
-```powershell
-npm run build
-```
+Perintah itu memasang paket, membuat `.env`, membuat database `plita` beserta tabelnya, lalu mengisi data
+contoh. Aman dijalankan lagi: data yang sudah ada tidak dihapus. Jalankan lagi setiap habis `git pull`
+supaya tabel baru ikut dibuat.
 
 ```powershell
 php artisan serve
 ```
 
-Data contoh berisi akun `operator`, `guru1` sampai `guru6`, dan siswa `1001` sampai `1060`.
-Password untuk uji lokal ada di `web/database/seeders/DatabaseSeeder.php`.
+Buka http://127.0.0.1:8000. Data contoh berisi akun `operator`, `guru1` sampai `guru6`, dan siswa `1001`
+sampai `1060`. Password untuk uji lokal ada di `web/database/seeders/DatabaseSeeder.php`.
+
+Mau mengosongkan database dan mengisi ulang data contoh dari awal? Jalankan `composer ulang-data`.
+Ini menghapus semua isi database `plita` di laptopmu.
+
+| Galat | Penyebab |
+|---|---|
+| `No connection could be made` atau `actively refused` | MySQL belum menyala: klik **Start All** di Laragon |
+| `requires ext-zip` atau `ext-intl` | Ekstensi PHP belum dinyalakan: **Menu > PHP > Extensions** di Laragon |
 
 ### 3. Jalankan aplikasi HP
 
