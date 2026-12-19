@@ -16,7 +16,7 @@ L1 menunggu tugas A3 Apliy, layar HP menunggu A4.
 - [x] **L3. Riwayat Kehadiran** (UC-12).
 - [x] **L4. Profil** (UC-13), dipakai juga oleh Guru.
 - [x] **L5. Rapikan tampilan** seluruh layar Siswa sesuai warna dan desain Figma, tanpa menambah menu.
-- [ ] **L6. Uji bagian Siswa.**
+- [x] **L6. Uji bagian Siswa.**
       - Otomatis: tes riwayat sudah ada di `web/tests/Feature/RiwayatTest.php`; pelajari lalu buat
         `web/tests/Feature/SiswaQrTest.php`. Minimal: siswa mendapat kode QR miliknya sendiri, guru dan
         operator ditolak, kode QR berubah setelah operator menekan Ganti QR. Jalankan `php artisan test`.
