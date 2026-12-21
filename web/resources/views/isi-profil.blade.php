@@ -6,7 +6,7 @@
     <div style="font-size:1.6rem; font-weight:800">{{ $nama }}</div>
     <div style="opacity:.85">{{ ucfirst($akun->peran) }} · SDN 3 Ciherang</div>
 </div>
-<div class="plita-kartu" style="margin-top:14px">
+<div class="plita-kartu plita-gulung" style="margin-top:14px">
     <table class="plita-tabel">
         <tr><th>Nama</th><td>{{ $nama }}</td></tr>
         <tr><th>Nomor induk</th><td>{{ $nomor ?: '-' }}</td></tr>

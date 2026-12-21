@@ -14,7 +14,7 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`. Mulai setelah tugas A1 Apliy m
 - [x] **D3. Pemantauan dan Data Kehadiran** (UC-08, UC-09, Tahap 5).
 - [x] **D4. Rekapitulasi** (UC-10): guru hanya melihat kelasnya.
 - [x] **D5. Beranda dan Profil** (UC-13).
-- [ ] **D6. Uji web Operator dan Guru.**
+- [x] **D6. Uji web Operator dan Guru.**
       - Otomatis: buat `web/tests/Feature/WebPanelTest.php`. Minimal: NIS ganda dan username ganda
         ditolak saat menambah data, guru hanya bisa membuka rekapitulasi kelasnya (kelas lain ditolak),
         guru tidak bisa membuka panel `/operator`, operator dan guru bisa membuka setiap halaman menunya.
