@@ -29,7 +29,7 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
 - [ ] **A7. Cetak kartu QR** (UC-06, Tahap 3): PDF per siswa dan per kelas, tombol Ganti QR.
       Cetak satu lembar contoh dan coba pindai.
 - [ ] **A8. WhatsApp** (Tahap 4): mulai dengan `WA_DRIVER=log`, baru nomor asli.
-- [ ] **A9. Uji otomatis bagian inti** (Tahap 6a): login web dan API, scan datang dan pulang, kartu QR,
+- [x] **A9. Uji otomatis bagian inti** (Tahap 6a): login web dan API, scan datang dan pulang, kartu QR,
       WhatsApp. Tes bagian lain dibuat pemiliknya: Kania (K6), Dikta (D6), Lingga (L6).
 - [ ] **A10. Pasang di hosting dan buat APK** (Tahap 6b).
 - [ ] **A11. Uji bersama** setelah A10, dengan seluruh anggota dan data palsu di server hosting:
