@@ -721,9 +721,7 @@ class _SheetUbahStatusState extends State<_SheetUbahStatus> {
       _galat = null;
     });
     try {
-      // Catatan: pengiriman field keterangan menunggu Apliy menambahkan
-      // parameter opsional keterangan pada Api.ubahStatus di api.dart.
-      await Api.ubahStatus(widget.idSiswa, _status);
+      await Api.ubahStatus(widget.idSiswa, _status, _keterangan.text.trim());
       if (!mounted) return;
       Navigator.pop(context, true);
     } on GagalApi catch (e) {
