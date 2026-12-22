@@ -78,6 +78,7 @@ class _QrScreenState extends State<QrScreen> {
           return Kosong('${s.error}', ikon: Icons.wifi_off, saatUlang: _ulang);
         }
         final d = s.data as Map<String, dynamic>;
+        final kode = (d['kode'] ?? '').toString();
         return RefreshIndicator(
           onRefresh: _ulang,
           child: ListView(
@@ -119,11 +120,22 @@ class _QrScreenState extends State<QrScreen> {
                           ),
                         ],
                       ),
-                      child: QrImageView(
-                        data: d['kode'] as String,
-                        size: 240,
-                        backgroundColor: Colors.white,
-                      ),
+                      child: kode.isEmpty
+                          ? const SizedBox(
+                              width: 240,
+                              height: 240,
+                              child: Center(
+                                child: Text(
+                                  'Kode QR belum tersedia.',
+                                  style: TextStyle(color: redup),
+                                ),
+                              ),
+                            )
+                          : QrImageView(
+                              data: kode,
+                              size: 240,
+                              backgroundColor: Colors.white,
+                            ),
                     ),
                     const SizedBox(height: 16),
                     Text(

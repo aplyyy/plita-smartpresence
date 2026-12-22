@@ -54,6 +54,18 @@ class _ProfilScreenState extends State<ProfilScreen> {
       .map((k) => k[0].toUpperCase())
       .join();
 
+  Widget _tombolKeluar() => OutlinedButton(
+    onPressed: _sedangKeluar ? null : _keluar,
+    style: OutlinedButton.styleFrom(
+      padding: const EdgeInsets.symmetric(vertical: 14),
+      side: const BorderSide(color: merah),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+    ),
+    child: Text(_sedangKeluar ? 'Keluar...' : 'Keluar'),
+  );
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder(
@@ -63,9 +75,18 @@ class _ProfilScreenState extends State<ProfilScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (s.hasError) {
-          return Kosong('${s.error}', ikon: Icons.wifi_off, saatUlang: _ulang);
+          return ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              const SizedBox(height: 48),
+              Kosong('${s.error}', ikon: Icons.wifi_off, saatUlang: _ulang),
+              const SizedBox(height: 24),
+              _tombolKeluar(),
+            ],
+          );
         }
         final d = s.data as Map<String, dynamic>;
+        final adalahGuru = '${d['peran']}'.toLowerCase() == 'guru';
         return RefreshIndicator(
           onRefresh: _ulang,
           child: ListView(
@@ -104,14 +125,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
                     children: [
                       for (final (judul, isi) in [
                         ('Nama', d['nama']),
-                        (
-                          '${d['peran']}'.toLowerCase() == 'guru'
-                              ? 'NIP'
-                              : 'NIS',
-                          d['nomor'],
-                        ),
+                        (adalahGuru ? 'NIP' : 'NIS', d['nomor']),
                         ('Peran', judulStatus('${d['peran']}')),
-                        ('Kelas', d['kelas']),
+                        (adalahGuru ? 'Kelas Wali' : 'Kelas', d['kelas']),
                       ]) ...[
                         Text(
                           judul,
@@ -130,17 +146,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                   ),
                 ),
               ),
-              OutlinedButton(
-                onPressed: _sedangKeluar ? null : _keluar,
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  side: const BorderSide(color: merah),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                child: const Text('Keluar'),
-              ),
+              _tombolKeluar(),
               const SizedBox(height: 12),
               const Muncul(
                 urutan: 2,
