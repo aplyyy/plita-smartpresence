@@ -25,7 +25,7 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
       Buat juga berkas sementara `beranda_guru.dart` dan `beranda_siswa.dart` yang nanti diisi Kania dan Lingga.
       **Gabungkan ke main secepatnya**, Kania dan Lingga menunggu ini.
 - [ ] **A5. API scan** (Tahap 3): `AbsensiService` dan `Api/ScanController`.
-- [ ] **A6. Layar Scan di HP** (UC-07). Selesai bila kartu terbaca di HP asli dan hadir tersimpan.
+- [x] **A6. Layar Scan di HP** (UC-07). Selesai bila kartu terbaca di HP asli dan hadir tersimpan.
 - [ ] **A7. Cetak kartu QR** (UC-06, Tahap 3): PDF per siswa dan per kelas, tombol Ganti QR.
       Cetak satu lembar contoh dan coba pindai.
 - [ ] **A8. WhatsApp** (Tahap 4): mulai dengan `WA_DRIVER=log`, baru nomor asli.
