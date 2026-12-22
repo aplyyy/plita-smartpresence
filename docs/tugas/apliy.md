@@ -17,14 +17,14 @@ Contoh kode ada di `docs/PANDUAN-PEMBANGUNAN.md`.
 
 - [x] **A1. Database** (Tahap 1b): config, migration enam tabel, enam model, `QrService`, data contoh.
       Selesai bila `php artisan migrate:fresh --seed` berhasil. **Gabungkan ke main secepatnya**, Dikta menunggu ini.
-- [ ] **A2. Login web** (Tahap 1c): `/login`, penjaga peran, pengaturan dua panel.
+- [x] **A2. Login web** (Tahap 1c): `/login`, penjaga peran, pengaturan dua panel.
       Selesai bila operator dan guru masuk ke menunya.
-- [ ] **A3. API login dan profil** (Tahap 3b), tulis juga seluruh `routes/api.php` dan buat berkas kosong
+- [x] **A3. API login dan profil** (Tahap 3b), tulis juga seluruh `routes/api.php` dan buat berkas kosong
       `KehadiranController` dan `Api/SiswaController`. **Gabungkan ke main secepatnya**, Kania dan Lingga menunggu ini.
-- [ ] **A4. Pondasi aplikasi HP dan login** (Tahap 3c): `core`, `models`, `services/api.dart`, `main.dart`, izin Android.
+- [x] **A4. Pondasi aplikasi HP dan login** (Tahap 3c): `core`, `models`, `services/api.dart`, `main.dart`, izin Android.
       Buat juga berkas sementara `beranda_guru.dart` dan `beranda_siswa.dart` yang nanti diisi Kania dan Lingga.
       **Gabungkan ke main secepatnya**, Kania dan Lingga menunggu ini.
-- [ ] **A5. API scan** (Tahap 3): `AbsensiService` dan `Api/ScanController`.
+- [x] **A5. API scan** (Tahap 3): `AbsensiService` dan `Api/ScanController`.
 - [x] **A6. Layar Scan di HP** (UC-07). Selesai bila kartu terbaca di HP asli dan hadir tersimpan.
 - [ ] **A7. Cetak kartu QR** (UC-06, Tahap 3): PDF per siswa dan per kelas, tombol Ganti QR.
       Cetak satu lembar contoh dan coba pindai.
