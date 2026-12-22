@@ -76,10 +76,8 @@ class KehadiranController extends Controller
             return response()->json(['pesan' => $validator->errors()->first()], 422);
         }
 
-        Kehadiran::updateOrCreate(
-            ['id_siswa' => $idSiswa, 'tanggal' => today()->toDateString()],
-            $validator->validated() + ['id_guru' => $guru->id_guru],
-        );
+        // aturan jam sama dengan web: selain hadir, jam datang dan pulang dikosongkan
+        Kehadiran::ubahStatus($idSiswa, today()->toDateString(), $validator->validated(), $guru->id_guru);
 
         return response()->noContent();
     }

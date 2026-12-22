@@ -181,7 +181,7 @@ class KehadiranTest extends TestCase
         ]);
     }
 
-    public function test_ubah_tidak_menghapus_jam_scan_yang_sudah_ada(): void
+    public function test_ubah_ke_izin_mengosongkan_jam_scan(): void
     {
         Kehadiran::create([
             'id_siswa' => $this->siswaA1->id_siswa,
@@ -196,16 +196,16 @@ class KehadiranTest extends TestCase
 
         $this->putJson("/api/kehadiran/{$this->siswaA1->id_siswa}", [
             'status' => 'izin',
-            'keterangan' => 'Pulang lebih awal',
+            'keterangan' => 'Acara keluarga',
         ])->assertNoContent();
 
         $this->assertDatabaseHas('kehadiran', [
             'id_siswa' => $this->siswaA1->id_siswa,
             'id_guru' => $this->guruA->id_guru,
             'tanggal' => today()->toDateString(),
-            'jam_datang' => '06:55:00',
+            'jam_datang' => null,
             'status' => 'izin',
-            'keterangan' => 'Pulang lebih awal',
+            'keterangan' => 'Acara keluarga',
         ]);
     }
 
