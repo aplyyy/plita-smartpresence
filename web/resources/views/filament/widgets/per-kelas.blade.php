@@ -8,7 +8,7 @@
             @endforeach
         </table>
     </div>
-    <div class="plita-kartu" style="margin-top:14px">
+    <div class="plita-kartu plita-gulung" style="margin-top:14px">
         <b>Persentase hadir hari ini</b>
         <div class="plita-batang">
             @foreach ($baris as $b)
